@@ -91,7 +91,7 @@ class _PaymentSettingsPageState extends State<PaymentSettingsPage> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Введите номер счета или телефона'),
-          backgroundColor: Colors.orange,
+          backgroundColor: const Color(0xFFE0A019),
         ),
       );
       return;
@@ -123,7 +123,7 @@ class _PaymentSettingsPageState extends State<PaymentSettingsPage> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Номер для QR успешно сохранен'),
-            backgroundColor: Colors.green,
+            backgroundColor: const Color(0xFF2E9467),
           ),
         );
       } else {
@@ -159,7 +159,7 @@ class _PaymentSettingsPageState extends State<PaymentSettingsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: const Color(0xFFEEF3F1),
       body: SafeArea(
         child: Column(
           children: [
@@ -167,9 +167,7 @@ class _PaymentSettingsPageState extends State<PaymentSettingsPage> {
             Container(
               padding: const EdgeInsets.fromLTRB(24, 20, 24, 20),
               decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
-                ),
+                color: Color(0xFF0B7A75),
               ),
               child: Row(
                 children: [
@@ -225,18 +223,18 @@ class _PaymentSettingsPageState extends State<PaymentSettingsPage> {
                               padding: const EdgeInsets.all(16),
                               margin: const EdgeInsets.only(bottom: 24),
                               decoration: BoxDecoration(
-                                color: Colors.red[50],
+                                color: const Color(0xFFF9E1E7),
                                 borderRadius: BorderRadius.circular(16),
-                                border: Border.all(color: Colors.red[200]!),
+                                border: Border.all(color: const Color(0xFFE8A9B9)!),
                               ),
                               child: Row(
                                 children: [
-                                  Icon(Icons.error_outline_rounded, color: Colors.red[700]),
+                                  Icon(Icons.error_outline_rounded, color: const Color(0xFF8E1A39)),
                                   const SizedBox(width: 12),
                                   Expanded(
                                     child: Text(
                                       _error!,
-                                      style: TextStyle(color: Colors.red[700]),
+                                      style: TextStyle(color: const Color(0xFF8E1A39)),
                                     ),
                                   ),
                                 ],
@@ -264,9 +262,7 @@ class _PaymentSettingsPageState extends State<PaymentSettingsPage> {
                                     Container(
                                       padding: const EdgeInsets.all(12),
                                       decoration: BoxDecoration(
-                                        gradient: const LinearGradient(
-                                          colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
-                                        ),
+                                        color: Color(0xFF0B7A75),
                                         borderRadius: BorderRadius.circular(12),
                                       ),
                                       child: const Icon(
@@ -285,7 +281,7 @@ class _PaymentSettingsPageState extends State<PaymentSettingsPage> {
                                             style: TextStyle(
                                               fontSize: 18,
                                               fontWeight: FontWeight.bold,
-                                              color: Color(0xFF1A1A1A),
+                                              color: Color(0xFF13233A),
                                             ),
                                           ),
                                           SizedBox(height: 4),
@@ -293,7 +289,7 @@ class _PaymentSettingsPageState extends State<PaymentSettingsPage> {
                                             'Используется для генерации QR кода оплаты',
                                             style: TextStyle(
                                               fontSize: 13,
-                                              color: Color(0xFF6B7280),
+                                              color: Color(0xFF4B5B70),
                                             ),
                                           ),
                                         ],
@@ -308,21 +304,21 @@ class _PaymentSettingsPageState extends State<PaymentSettingsPage> {
                                   decoration: InputDecoration(
                                     labelText: 'Номер счета или телефона',
                                     hintText: '9762000121115488',
-                                    prefixIcon: const Icon(Icons.phone_rounded, color: Color(0xFF6366F1)),
+                                    prefixIcon: const Icon(Icons.phone_rounded, color: Color(0xFF0B7A75)),
                                     border: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(16),
-                                      borderSide: const BorderSide(color: Color(0xFFE5E7EB)),
+                                      borderSide: const BorderSide(color: Color(0xFFD6DFDC)),
                                     ),
                                     enabledBorder: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(16),
-                                      borderSide: const BorderSide(color: Color(0xFFE5E7EB)),
+                                      borderSide: const BorderSide(color: Color(0xFFD6DFDC)),
                                     ),
                                     focusedBorder: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(16),
-                                      borderSide: const BorderSide(color: Color(0xFF6366F1), width: 2),
+                                      borderSide: const BorderSide(color: Color(0xFF0B7A75), width: 2),
                                     ),
                                     filled: true,
-                                    fillColor: const Color(0xFFF9FAFB),
+                                    fillColor: const Color(0xFFF4F8F6),
                                     contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
                                   ),
                                 ),
@@ -330,20 +326,20 @@ class _PaymentSettingsPageState extends State<PaymentSettingsPage> {
                                 Container(
                                   padding: const EdgeInsets.all(16),
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFFEFF6FF),
+                                    color: const Color(0xFFDDF0EC),
                                     borderRadius: BorderRadius.circular(16),
-                                    border: Border.all(color: const Color(0xFFBFDBFE)),
+                                    border: Border.all(color: const Color(0xFFB5DDD6)),
                                   ),
                                   child: Row(
                                     children: [
-                                      const Icon(Icons.info_outline_rounded, color: Color(0xFF3B82F6), size: 20),
+                                      const Icon(Icons.info_outline_rounded, color: Color(0xFF2F5FD0), size: 20),
                                       const SizedBox(width: 12),
                                       Expanded(
                                         child: Text(
                                           'Этот номер будет использоваться в QR коде для оплаты. Формат: http://pay.expresspay.tj/?A={номер}&s={сумма}',
                                           style: TextStyle(
                                             fontSize: 13,
-                                            color: Colors.blue[700],
+                                            color: const Color(0xFF2F5FD0),
                                           ),
                                         ),
                                       ),
@@ -376,7 +372,7 @@ class _PaymentSettingsPageState extends State<PaymentSettingsPage> {
                 child: ElevatedButton(
                   onPressed: _isSaving ? null : _savePaymentAccount,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF6366F1),
+                    backgroundColor: const Color(0xFF0B7A75),
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 18),
                     shape: RoundedRectangleBorder(

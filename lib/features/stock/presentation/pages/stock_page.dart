@@ -17,11 +17,11 @@ class _StockPageState extends State<StockPage> {
   String _sortBy = 'name'; // name, quantity, value
   bool _groupByCategory = true;
 
-  static const _cBg = Color(0xFFF5F7FA);
-  static const _cPrimary = Color(0xFF6366F1);
-  static const _cGreen = Color(0xFF10B981);
-  static const _cOrange = Color(0xFFF59E0B);
-  static const _cRed = Color(0xFFEF4444);
+  static const _cBg = Color(0xFFEEF3F1);
+  static const _cPrimary = Color(0xFF0B7A75);
+  static const _cGreen = Color(0xFF2E9467);
+  static const _cOrange = Color(0xFFE0A019);
+  static const _cRed = Color(0xFFB8234A);
 
   @override
   void initState() {
@@ -97,17 +97,17 @@ class _StockPageState extends State<StockPage> {
                   Container(
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      color: Colors.red.withOpacity(0.1),
+                      color: const Color(0xFFB8234A).withOpacity(0.1),
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(Icons.error_outline, size: 48, color: Colors.red),
+                    child: const Icon(Icons.error_outline, size: 48, color: const Color(0xFFB8234A)),
                   ),
                   const SizedBox(height: 16),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 32),
                     child: Text(
                       provider.error!,
-                      style: const TextStyle(fontSize: 14, color: Color(0xFF64748B)),
+                      style: const TextStyle(fontSize: 14, color: Color(0xFF4B5B70)),
                       textAlign: TextAlign.center,
                       maxLines: 3,
                       overflow: TextOverflow.ellipsis,
@@ -151,7 +151,7 @@ class _StockPageState extends State<StockPage> {
                 final unit = units.single;
                 categoryQtyStr = unit == 'шт'
                     ? '${sum.toInt()} $unit'
-                    : (sum == sum.roundToDouble() ? '${sum.toInt()}' : sum.toStringAsFixed(2)) + ' $unit';
+                    : '${sum == sum.roundToDouble() ? '${sum.toInt()}' : sum.toStringAsFixed(2)} $unit';
               } else {
                 categoryQtyStr = sum == sum.roundToDouble() ? '${sum.toInt()} ед.' : '${sum.toStringAsFixed(1)} ед.';
               }
@@ -205,23 +205,7 @@ class _StockPageState extends State<StockPage> {
                     children: [
                       const DecoratedBox(
                         decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                            colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
-                          ),
-                        ),
-                      ),
-                      Positioned(
-                        right: -40,
-                        top: -50,
-                        child: Container(
-                          width: 160,
-                          height: 160,
-                          decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.1),
-                            shape: BoxShape.circle,
-                          ),
+                          color: Color(0xFF0B7A75),
                         ),
                       ),
                       SafeArea(
@@ -342,8 +326,8 @@ class _StockPageState extends State<StockPage> {
                                 controller: _searchController,
                                 decoration: InputDecoration(
                                   hintText: 'Поиск товаров',
-                                  hintStyle: const TextStyle(fontSize: 13, color: Color(0xFF94A3B8)),
-                                  prefixIcon: const Icon(Icons.search_rounded, size: 20, color: Color(0xFF6366F1)),
+                                  hintStyle: const TextStyle(fontSize: 13, color: Color(0xFF8593A3)),
+                                  prefixIcon: const Icon(Icons.search_rounded, size: 20, color: Color(0xFF0B7A75)),
                                   suffixIcon: _searchQuery.isNotEmpty
                                       ? IconButton(
                                           onPressed: () {
@@ -376,7 +360,7 @@ class _StockPageState extends State<StockPage> {
                               ],
                             ),
                             child: PopupMenuButton<String>(
-                              icon: const Icon(Icons.sort_rounded, color: Color(0xFF6366F1)),
+                              icon: const Icon(Icons.sort_rounded, color: Color(0xFF0B7A75)),
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                               onSelected: (value) {
                                 setState(() => _sortBy = value);
@@ -389,7 +373,7 @@ class _StockPageState extends State<StockPage> {
                                       Icon(
                                         Icons.sort_by_alpha_rounded,
                                         size: 18,
-                                        color: _sortBy == 'name' ? _cPrimary : const Color(0xFF64748B),
+                                        color: _sortBy == 'name' ? _cPrimary : const Color(0xFF4B5B70),
                                       ),
                                       const SizedBox(width: 10),
                                       Text(
@@ -409,7 +393,7 @@ class _StockPageState extends State<StockPage> {
                                       Icon(
                                         Icons.numbers_rounded,
                                         size: 18,
-                                        color: _sortBy == 'quantity' ? _cPrimary : const Color(0xFF64748B),
+                                        color: _sortBy == 'quantity' ? _cPrimary : const Color(0xFF4B5B70),
                                       ),
                                       const SizedBox(width: 10),
                                       Text(
@@ -429,7 +413,7 @@ class _StockPageState extends State<StockPage> {
                                       Icon(
                                         Icons.attach_money_rounded,
                                         size: 18,
-                                        color: _sortBy == 'value' ? _cPrimary : const Color(0xFF64748B),
+                                        color: _sortBy == 'value' ? _cPrimary : const Color(0xFF4B5B70),
                                       ),
                                       const SizedBox(width: 10),
                                       Text(
@@ -519,7 +503,7 @@ class _StockPageState extends State<StockPage> {
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w600,
-                            color: Color(0xFF0F172A),
+                            color: Color(0xFF13233A),
                           ),
                         ),
                       ],
@@ -582,11 +566,7 @@ class _StatCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [color, color.withOpacity(0.8)],
-        ),
+        color: color,
         borderRadius: BorderRadius.circular(14),
         boxShadow: [
           BoxShadow(
@@ -654,8 +634,8 @@ class _ViewToggle extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 8),
         decoration: BoxDecoration(
-          gradient: isSelected
-              ? const LinearGradient(colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)])
+          color: isSelected
+              ? Color(0xFF0B7A75)
               : null,
           borderRadius: BorderRadius.circular(8),
         ),
@@ -665,7 +645,7 @@ class _ViewToggle extends StatelessWidget {
             Icon(
               icon,
               size: 16,
-              color: isSelected ? Colors.white : const Color(0xFF64748B),
+              color: isSelected ? Colors.white : const Color(0xFF4B5B70),
             ),
             const SizedBox(width: 6),
             Text(
@@ -673,7 +653,7 @@ class _ViewToggle extends StatelessWidget {
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
-                color: isSelected ? Colors.white : const Color(0xFF64748B),
+                color: isSelected ? Colors.white : const Color(0xFF4B5B70),
               ),
             ),
           ],
@@ -706,9 +686,7 @@ class _CategoryHeader extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
-              ),
+              color: Color(0xFF0B7A75),
               borderRadius: BorderRadius.circular(10),
             ),
             child: const Icon(Icons.folder_rounded, color: Colors.white, size: 18),
@@ -720,7 +698,7 @@ class _CategoryHeader extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w900,
-                color: Color(0xFF0F172A),
+                color: Color(0xFF13233A),
               ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -729,7 +707,7 @@ class _CategoryHeader extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             decoration: BoxDecoration(
-              color: const Color(0xFF6366F1).withOpacity(0.1),
+              color: const Color(0xFF0B7A75).withOpacity(0.1),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Text(
@@ -737,7 +715,7 @@ class _CategoryHeader extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.w700,
-                color: Color(0xFF6366F1),
+                color: Color(0xFF0B7A75),
               ),
             ),
           ),
@@ -777,11 +755,7 @@ class _ProductCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Colors.white, color.withOpacity(0.03)],
-        ),
+        color: Colors.white,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: color.withOpacity(0.2), width: 1.5),
         boxShadow: [
@@ -799,7 +773,7 @@ class _ProductCard extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                gradient: LinearGradient(colors: [color, color.withOpacity(0.7)]),
+                color: color,
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: [
                   BoxShadow(
@@ -825,7 +799,7 @@ class _ProductCard extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w900,
-                      color: Color(0xFF0F172A),
+                      color: Color(0xFF13233A),
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -837,14 +811,14 @@ class _ProductCard extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFF1F5F9),
+                            color: const Color(0xFFE6ECEA),
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
                             product.category!,
                             style: const TextStyle(
                               fontSize: 10,
-                              color: Color(0xFF64748B),
+                              color: Color(0xFF4B5B70),
                               fontWeight: FontWeight.w600,
                             ),
                             maxLines: 1,
@@ -857,7 +831,7 @@ class _ProductCard extends StatelessWidget {
                         '${product.purchasePrice.toStringAsFixed(2)} ${AppConstants.currencySymbol}',
                         style: const TextStyle(
                           fontSize: 11,
-                          color: Color(0xFF64748B),
+                          color: Color(0xFF4B5B70),
                           fontWeight: FontWeight.w500,
                         ),
                       ),

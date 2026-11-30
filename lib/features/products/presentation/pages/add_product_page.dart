@@ -5,6 +5,9 @@ import '../../../../core/providers/product_provider.dart';
 import '../../../../core/models/product_model.dart';
 import '../../../../core/services/storage_service.dart';
 import '../../../../core/constants/app_constants.dart';
+import '../../../../core/services/shop_features.dart';
+import '../../../../core/widgets/category_field.dart';
+import '../../../../core/widgets/expiry_widgets.dart';
 
 class AddProductPage extends StatefulWidget {
   const AddProductPage({super.key});
@@ -27,9 +30,11 @@ class _AddProductPageState extends State<AddProductPage> {
   Map<String, int> _sizeQuantities = {};
   int? _shopId;
   String _productUnit = 'pieces'; // pieces, kg, liters
+  ShopFeatures _features = ShopFeatures.all;
+  DateTime? _expiresAt; // годен до (аптеки, продукты)
 
-  static const _cPrimary = Color(0xFF6366F1);
-  static const _cBg = Color(0xFFF5F7FA);
+  static const _cPrimary = Color(0xFF0B7A75);
+  static const _cBg = Color(0xFFEEF3F1);
 
   @override
   void initState() {
@@ -42,7 +47,15 @@ class _AddProductPageState extends State<AddProductPage> {
 
   Future<void> _loadShopId() async {
     final id = await StorageService().getShopId();
+    if (!mounted) return;
     setState(() => _shopId = id);
+    // Возможности магазина из админ-панели: сначала сохранённые, затем свежие
+    final cached = await ShopFeatures.cached();
+    if (mounted) setState(() => _features = cached);
+    if (id != null) {
+      final fresh = await ShopFeatures.load(id);
+      if (mounted) setState(() => _features = fresh);
+    }
   }
 
   @override
@@ -80,12 +93,12 @@ class _AddProductPageState extends State<AddProductPage> {
 
   void _addSizeEntry() {
     if (_selectedSize == null) {
-      _showSnack('Выберите размер', Colors.orange);
+      _showSnack('Выберите размер', const Color(0xFFE0A019));
       return;
     }
     final qty = int.tryParse(_sizeCtrl.text.trim());
     if (qty == null || qty <= 0) {
-      _showSnack('Введите корректное количество', Colors.orange);
+      _showSnack('Введите корректное количество', const Color(0xFFE0A019));
       return;
     }
     setState(() {
@@ -104,7 +117,7 @@ class _AddProductPageState extends State<AddProductPage> {
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
     if (_shopId == null) {
-      _showSnack('Магазин не назначен', Colors.red);
+      _showSnack('Магазин не назначен', const Color(0xFFB8234A));
       return;
     }
 
@@ -113,9 +126,9 @@ class _AddProductPageState extends State<AddProductPage> {
     final price = double.parse(_priceCtrl.text.replaceAll(',', '.'));
 
     // --- Одежда: несколько размеров ---
-    if (shop?.type == AppConstants.shopTypeClothing) {
+    if (shop?.type == AppConstants.shopTypeClothing && _features.sizes) {
       if (_sizeQuantities.isEmpty) {
-        _showSnack('Добавьте хотя бы один размер', Colors.red);
+        _showSnack('Добавьте хотя бы один размер', const Color(0xFFB8234A));
         return;
       }
       int successCount = 0;
@@ -129,51 +142,52 @@ class _AddProductPageState extends State<AddProductPage> {
               ? null
               : _categoryCtrl.text.trim(),
           purchasePrice: price,
-          quantity: entry.value,
+          quantity: entry.value.toDouble(),
           size: entry.key,
           shopId: _shopId!,
+      expiresAt: _expiresAt == null ? null : toApiDate(_expiresAt!),
         );
         final ok = await provider.addProduct(product);
         if (ok) successCount++;
       }
       if (!mounted) return;
       if (successCount > 0) {
-        _showSnack('Добавлено размеров: $successCount', Colors.green);
+        _showSnack('Добавлено размеров: $successCount', const Color(0xFF2E9467));
         _clearForm();
       } else {
-        _showSnack(provider.error ?? 'Ошибка добавления', Colors.red);
+        _showSnack(provider.error ?? 'Ошибка добавления', const Color(0xFFB8234A));
       }
       return;
     }
 
     // --- Продукты/общий: одна единица ---
-    int qty;
+    double qty;
     double? weightMarker;
 
     if (_productUnit == 'kg') {
       final kg = double.tryParse(_quantityCtrl.text.replaceAll(',', '.'));
       if (kg == null || kg <= 0) {
-        _showSnack('Введите корректное количество (кг)', Colors.red);
+        _showSnack('Введите корректное количество (кг)', const Color(0xFFB8234A));
         return;
       }
-      qty = (kg * 1000).round(); // храним в граммах
+      qty = kg; // остаток хранится в кг
       weightMarker = AppConstants.weightMarkerKg;
     } else if (_productUnit == 'liters') {
       final liters =
           double.tryParse(_quantityCtrl.text.replaceAll(',', '.'));
       if (liters == null || liters <= 0) {
-        _showSnack('Введите корректное количество (л)', Colors.red);
+        _showSnack('Введите корректное количество (л)', const Color(0xFFB8234A));
         return;
       }
-      qty = (liters * 1000).round(); // храним в мл
+      qty = liters; // остаток хранится в литрах
       weightMarker = AppConstants.weightMarkerLiters;
     } else {
       final pcs = int.tryParse(_quantityCtrl.text);
       if (pcs == null || pcs <= 0) {
-        _showSnack('Введите корректное количество', Colors.red);
+        _showSnack('Введите корректное количество', const Color(0xFFB8234A));
         return;
       }
-      qty = pcs;
+      qty = pcs.toDouble();
       // Для grocery ставим маркер шт, для остального — null
       weightMarker = shop?.type == AppConstants.shopTypeGrocery
           ? AppConstants.weightMarkerPieces
@@ -191,15 +205,16 @@ class _AddProductPageState extends State<AddProductPage> {
       quantity: qty,
       weight: weightMarker,
       shopId: _shopId!,
+      expiresAt: _expiresAt == null ? null : toApiDate(_expiresAt!),
     );
 
     final ok = await provider.addProduct(product);
     if (!mounted) return;
     if (ok) {
-      _showSnack('Товар успешно добавлен', Colors.green);
+      _showSnack('Товар успешно добавлен', const Color(0xFF2E9467));
       _clearForm();
     } else {
-      _showSnack(provider.error ?? 'Ошибка добавления', Colors.red);
+      _showSnack(provider.error ?? 'Ошибка добавления', const Color(0xFFB8234A));
     }
   }
 
@@ -208,6 +223,7 @@ class _AddProductPageState extends State<AddProductPage> {
     _nameCtrl.clear();
     _barcodeCtrl.clear();
     _categoryCtrl.clear();
+    _expiresAt = null;
     _priceCtrl.clear();
     _quantityCtrl.clear();
     _sizeCtrl.clear();
@@ -232,7 +248,7 @@ class _AddProductPageState extends State<AddProductPage> {
           color: selected ? _cPrimary : Colors.white,
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
-            color: selected ? _cPrimary : const Color(0xFFE2E8F0),
+            color: selected ? _cPrimary : const Color(0xFFD6DFDC),
             width: 1.5,
           ),
         ),
@@ -271,7 +287,7 @@ class _AddProductPageState extends State<AddProductPage> {
           color: selected ? _cPrimary : Colors.white,
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
-            color: selected ? _cPrimary : const Color(0xFFE2E8F0),
+            color: selected ? _cPrimary : const Color(0xFFD6DFDC),
             width: 1.5,
           ),
         ),
@@ -301,9 +317,11 @@ class _AddProductPageState extends State<AddProductPage> {
   Widget build(BuildContext context) {
     final provider = context.watch<ProductProvider>();
     final shop = provider.shop;
-    final isClothing = shop?.type == AppConstants.shopTypeClothing;
-    final isGroceryOrGeneral = shop?.type == AppConstants.shopTypeGrocery ||
-        shop?.type == AppConstants.shopTypeGeneral;
+    // Размеры — только для одежды и только если администратор их не отключил
+    final isClothing = shop?.type == AppConstants.shopTypeClothing && _features.sizes;
+    final isGroceryOrGeneral = _features.weight &&
+        (shop?.type == AppConstants.shopTypeGrocery ||
+            shop?.type == AppConstants.shopTypeGeneral);
 
     return Scaffold(
       backgroundColor: _cBg,
@@ -335,18 +353,26 @@ class _AddProductPageState extends State<AddProductPage> {
                   validator: (v) =>
                       (v == null || v.trim().isEmpty) ? 'Введите название' : null,
                 ),
-                const SizedBox(height: 12),
-                TextFormField(
-                  controller: _barcodeCtrl,
-                  decoration:
-                      _fieldDecor('Штрихкод (необязательно)', Icons.qr_code_rounded),
-                ),
-                const SizedBox(height: 12),
-                TextFormField(
-                  controller: _categoryCtrl,
-                  decoration: _fieldDecor(
-                      'Категория (необязательно)', Icons.category_rounded),
-                ),
+                if (_features.barcode) ...[
+                  const SizedBox(height: 12),
+                  TextFormField(
+                    controller: _barcodeCtrl,
+                    decoration:
+                        _fieldDecor('Штрихкод (необязательно)', Icons.qr_code_rounded),
+                  ),
+                ],
+                if (_features.categories) ...[
+                  const SizedBox(height: 12),
+                  CategoryField(controller: _categoryCtrl, label: 'Категория (необязательно)'),
+                ],
+                    // Срок годности — только там, где он нужен (аптеки, продукты)
+                    if (_features.expiry) ...[
+                      const SizedBox(height: 16),
+                      ExpiryDateField(
+                        value: _expiresAt,
+                        onChanged: (d) => setState(() => _expiresAt = d),
+                      ),
+                    ],
 
                 const SizedBox(height: 20),
 
@@ -390,7 +416,7 @@ class _AddProductPageState extends State<AddProductPage> {
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFEEF2FF),
+                      color: const Color(0xFFDDF0EC),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
                           color: _cPrimary.withValues(alpha: 0.2)),
@@ -403,7 +429,7 @@ class _AddProductPageState extends State<AddProductPage> {
                           style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
-                              color: Color(0xFF475569)),
+                              color: Color(0xFF4B5B70)),
                         ),
                         const SizedBox(height: 8),
                         SingleChildScrollView(
@@ -436,7 +462,7 @@ class _AddProductPageState extends State<AddProductPage> {
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFEEF2FF),
+                      color: const Color(0xFFDDF0EC),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
                           color: _cPrimary.withValues(alpha: 0.2)),
@@ -448,7 +474,7 @@ class _AddProductPageState extends State<AddProductPage> {
                             style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
-                                color: Color(0xFF475569))),
+                                color: Color(0xFF4B5B70))),
                         const SizedBox(height: 8),
                         SingleChildScrollView(
                           scrollDirection: Axis.horizontal,
@@ -479,7 +505,7 @@ class _AddProductPageState extends State<AddProductPage> {
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(
-                                color: const Color(0xFFE2E8F0)),
+                                color: const Color(0xFFD6DFDC)),
                           ),
                           child: DropdownButtonHideUnderline(
                             child: DropdownButton<String>(
@@ -536,7 +562,7 @@ class _AddProductPageState extends State<AddProductPage> {
                                 fontWeight: FontWeight.w600),
                           ),
                           backgroundColor:
-                              const Color(0xFFEEF2FF),
+                              const Color(0xFFDDF0EC),
                           side: BorderSide.none,
                           onDeleted: () => setState(
                               () => _sizeQuantities.remove(e.key)),
@@ -590,7 +616,7 @@ class _AddProductPageState extends State<AddProductPage> {
       style: const TextStyle(
           fontSize: 15,
           fontWeight: FontWeight.w700,
-          color: Color(0xFF374151)),
+          color: Color(0xFF2A3B52)),
     );
   }
 }

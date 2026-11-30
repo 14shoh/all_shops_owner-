@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:dio/dio.dart';
 import '../services/api_service.dart';
@@ -25,6 +26,8 @@ class AuthProvider extends ChangeNotifier {
       try {
         _user = UserModel.fromJson(userData);
         notifyListeners();
+        // Продление сессии идёт в фоне и не задерживает запуск
+        unawaited(refreshSession());
       } catch (e) {
         await _storageService.clearAll();
       }
@@ -109,6 +112,34 @@ class AuthProvider extends ChangeNotifier {
     }
   }
   
+  /// Продлевает сессию по ещё действующему токену, чтобы через сутки
+  /// не пришлось входить заново. Без интернета просто ничего не делает;
+  /// если токен истёк или пользователя заблокировали — выходит из аккаунта.
+  Future<void> refreshSession() async {
+    if (_user == null) return;
+    try {
+      final response = await _apiService.post('/auth/refresh');
+      final data = response.data;
+      if (data is! Map) return;
+      final token = data['access_token'];
+      final user = data['user'];
+      if (token is String && token.isNotEmpty) {
+        await _storageService.saveToken(token);
+      }
+      if (user is Map) {
+        final userJson = Map<String, dynamic>.from(user);
+        await _storageService.saveUserData(userJson);
+        _user = UserModel.fromJson(userJson);
+        notifyListeners();
+      }
+    } on DioException catch (e) {
+      if (e.response?.statusCode == 401) {
+        await logout();
+      }
+    } catch (_) {
+      // Сессия продлится при следующем запуске
+    }
+  }
   Future<void> logout() async {
     _user = null;
     _error = null;

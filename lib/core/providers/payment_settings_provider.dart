@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:shop_owner/core/utils/log.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../services/api_service.dart';
 import '../services/storage_service.dart';
@@ -44,7 +45,7 @@ class PaymentSettingsProvider extends ChangeNotifier {
       } catch (e) {
         // Если API не доступен, загружаем из локального хранилища
         if (kDebugMode) {
-          print('API недоступен, загружаем из локального хранилища: $e');
+          logDebug('API недоступен, загружаем из локального хранилища: $e');
         }
       }
 
@@ -92,7 +93,7 @@ class PaymentSettingsProvider extends ChangeNotifier {
       } on DioException catch (e) {
         // Если API недоступен, просто сохраняем локально
         if (kDebugMode) {
-          print('API недоступен, сохраняем только локально: $e');
+          logDebug('API недоступен, сохраняем только локально: $e');
         }
       }
 

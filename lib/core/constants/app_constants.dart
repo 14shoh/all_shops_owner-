@@ -36,6 +36,6 @@ class AppConstants {
       [...clothingSizes, ...numericSizes, ...shoeSizes];
 
   // Currency (Таджикский сомони)
-  static const String currencySymbol = 'сом.';
+  static const String currencySymbol = 'смн.';
   static const String currencyName = 'сомони';
 }

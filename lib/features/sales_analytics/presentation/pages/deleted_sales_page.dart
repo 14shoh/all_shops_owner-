@@ -49,7 +49,7 @@ class _DeletedSalesPageState extends State<DeletedSalesPage> {
       if (mounted) {
         setState(() => _isLoading = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Ошибка: $e'), backgroundColor: Colors.red),
+          SnackBar(content: Text('Ошибка: $e'), backgroundColor: const Color(0xFFB8234A)),
         );
       }
     }
@@ -58,7 +58,7 @@ class _DeletedSalesPageState extends State<DeletedSalesPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF9FAFB),
+      backgroundColor: const Color(0xFFF4F8F6),
       appBar: AppBar(
         title: const Text('Удалённые продажи'),
         backgroundColor: Colors.white,
@@ -84,7 +84,7 @@ class _DeletedSalesPageState extends State<DeletedSalesPage> {
                               child: _buildStatCard(
                                 'Всего удалено',
                                 '${_statistics!['totalDeleted']}',
-                                Colors.orange,
+                                const Color(0xFFE0A019),
                                 Icons.delete_sweep_rounded,
                               ),
                             ),
@@ -93,7 +93,7 @@ class _DeletedSalesPageState extends State<DeletedSalesPage> {
                               child: _buildStatCard(
                                 'Сумма',
                                 '${(_statistics!['totalAmount'] as num).toStringAsFixed(0)} ${AppConstants.currencySymbol}',
-                                Colors.red,
+                                const Color(0xFFB8234A),
                                 Icons.attach_money_rounded,
                               ),
                             ),
@@ -106,7 +106,7 @@ class _DeletedSalesPageState extends State<DeletedSalesPage> {
                               child: _buildStatCard(
                                 'Сегодня',
                                 '${_statistics!['deletedToday']}',
-                                Colors.blue,
+                                const Color(0xFF2F5FD0),
                                 Icons.today_rounded,
                               ),
                             ),
@@ -115,7 +115,7 @@ class _DeletedSalesPageState extends State<DeletedSalesPage> {
                               child: _buildStatCard(
                                 'Сумма сегодня',
                                 '${(_statistics!['amountToday'] as num).toStringAsFixed(0)} ${AppConstants.currencySymbol}',
-                                Colors.purple,
+                                const Color(0xFF075955),
                                 Icons.calendar_today_rounded,
                               ),
                             ),
@@ -169,7 +169,7 @@ class _DeletedSalesPageState extends State<DeletedSalesPage> {
                                             style: const TextStyle(
                                               fontSize: 16,
                                               fontWeight: FontWeight.bold,
-                                              color: Colors.red,
+                                              color: const Color(0xFFB8234A),
                                             ),
                                           ),
                                         ],
@@ -210,11 +210,11 @@ class _DeletedSalesPageState extends State<DeletedSalesPage> {
                                       const SizedBox(height: 4),
                                       Row(
                                         children: [
-                                          const Icon(Icons.access_time, size: 16, color: Colors.red),
+                                          const Icon(Icons.access_time, size: 16, color: const Color(0xFFB8234A)),
                                           const SizedBox(width: 4),
                                           Text(
                                             'Удалена: ${DateFormat('dd.MM.yyyy HH:mm').format(DateTime.parse(sale['deletedAt']))}',
-                                            style: const TextStyle(fontSize: 12, color: Colors.red),
+                                            style: const TextStyle(fontSize: 12, color: const Color(0xFFB8234A)),
                                           ),
                                         ],
                                       ),

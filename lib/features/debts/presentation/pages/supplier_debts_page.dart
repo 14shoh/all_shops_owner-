@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../../../core/widgets/debt_payments_sheet.dart';
 
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/providers/debt_provider.dart';
@@ -12,10 +13,10 @@ class SupplierDebtsPage extends StatefulWidget {
 }
 
 class _SupplierDebtsPageState extends State<SupplierDebtsPage> {
-  static const _cBg = Color(0xFFF5F7FA);
-  static const _cPrimary = Color(0xFFF59E0B);
-  static const _cRed = Color(0xFFEF4444);
-  static const _cGreen = Color(0xFF10B981);
+  static const _cBg = Color(0xFFEEF3F1);
+  static const _cPrimary = Color(0xFFE0A019);
+  static const _cRed = Color(0xFFB8234A);
+  static const _cGreen = Color(0xFF2E9467);
 
   @override
   void initState() {
@@ -44,23 +45,7 @@ class _SupplierDebtsPageState extends State<SupplierDebtsPage> {
                 children: [
                   const DecoratedBox(
                     decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [Color(0xFFF59E0B), Color(0xFFFBBF24)],
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    left: -50,
-                    bottom: -60,
-                    child: Container(
-                      width: 200,
-                      height: 200,
-                      decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.1),
-                        shape: BoxShape.circle,
-                      ),
+                      color: Color(0xFFE0A019),
                     ),
                   ),
                   SafeArea(
@@ -133,6 +118,9 @@ class _SupplierDebtsPageState extends State<SupplierDebtsPage> {
                             debt: d,
                             money: _money,
                             onPay: () => _showPayDialog(context, d),
+                            onHistory: d.id == null
+                                ? null
+                                : () => showDebtPayments(context, kind: DebtKind.supplier, debtId: d.id!, title: d.supplierName),
                           )),
                         const SizedBox(height: 80),
                       ],
@@ -146,13 +134,11 @@ class _SupplierDebtsPageState extends State<SupplierDebtsPage> {
       ),
       floatingActionButton: Container(
         decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            colors: [Color(0xFFF59E0B), Color(0xFFFBBF24)],
-          ),
+          color: Color(0xFFE0A019),
           borderRadius: BorderRadius.circular(18),
           boxShadow: [
             BoxShadow(
-              color: const Color(0xFFF59E0B).withOpacity(0.4),
+              color: const Color(0xFFE0A019).withOpacity(0.4),
               blurRadius: 16,
               offset: const Offset(0, 6),
             ),
@@ -202,13 +188,13 @@ class _SupplierDebtsPageState extends State<SupplierDebtsPage> {
             Container(
               padding: const EdgeInsets.all(24),
               decoration: BoxDecoration(
-                color: const Color(0xFFF59E0B).withOpacity(0.1),
+                color: const Color(0xFFE0A019).withOpacity(0.1),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
                 Icons.check_circle_outline_rounded,
                 size: 64,
-                color: Color(0xFFF59E0B),
+                color: Color(0xFFE0A019),
               ),
             ),
             const SizedBox(height: 20),
@@ -217,13 +203,13 @@ class _SupplierDebtsPageState extends State<SupplierDebtsPage> {
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
-                color: Color(0xFF0F172A),
+                color: Color(0xFF13233A),
               ),
             ),
             const SizedBox(height: 8),
             const Text(
               'Все поставщики полностью оплачены',
-              style: TextStyle(color: Color(0xFF64748B)),
+              style: TextStyle(color: Color(0xFF4B5B70)),
             ),
           ],
         ),
@@ -240,16 +226,16 @@ class _SupplierDebtsPageState extends State<SupplierDebtsPage> {
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: Colors.red.withOpacity(0.1),
+                color: const Color(0xFFB8234A).withOpacity(0.1),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.error_outline_rounded, size: 56, color: Colors.red),
+              child: const Icon(Icons.error_outline_rounded, size: 56, color: const Color(0xFFB8234A)),
             ),
             const SizedBox(height: 16),
             Text(
               message,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 16, color: Color(0xFF64748B)),
+              style: const TextStyle(fontSize: 16, color: Color(0xFF4B5B70)),
             ),
             const SizedBox(height: 20),
             ElevatedButton.icon(
@@ -257,7 +243,7 @@ class _SupplierDebtsPageState extends State<SupplierDebtsPage> {
               icon: const Icon(Icons.refresh_rounded),
               label: const Text('Повторить'),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFF59E0B),
+                backgroundColor: const Color(0xFFE0A019),
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
@@ -297,9 +283,7 @@ class _SupplierDebtsPageState extends State<SupplierDebtsPage> {
                       Container(
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [Color(0xFFF59E0B), Color(0xFFFBBF24)],
-                          ),
+                          color: Color(0xFFE0A019),
                           borderRadius: BorderRadius.circular(14),
                         ),
                         child: const Icon(Icons.add_business_rounded, color: Colors.white),
@@ -366,13 +350,11 @@ class _SupplierDebtsPageState extends State<SupplierDebtsPage> {
                         flex: 2,
                         child: Container(
                           decoration: BoxDecoration(
-                            gradient: const LinearGradient(
-                              colors: [Color(0xFFF59E0B), Color(0xFFFBBF24)],
-                            ),
+                            color: Color(0xFFE0A019),
                             borderRadius: BorderRadius.circular(14),
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xFFF59E0B).withOpacity(0.4),
+                                color: const Color(0xFFE0A019).withOpacity(0.4),
                                 blurRadius: 12,
                                 offset: const Offset(0, 4),
                               ),
@@ -395,7 +377,7 @@ class _SupplierDebtsPageState extends State<SupplierDebtsPage> {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
                                   content: Text(msg),
-                                  backgroundColor: ok ? Colors.green : Colors.red,
+                                  backgroundColor: ok ? const Color(0xFF2E9467) : const Color(0xFFB8234A),
                                   behavior: SnackBarBehavior.floating,
                                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                                 ),
@@ -434,7 +416,7 @@ class _SupplierDebtsPageState extends State<SupplierDebtsPage> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: const Text('Нельзя оплатить: нет ID долга'),
-          backgroundColor: Colors.red,
+          backgroundColor: const Color(0xFFB8234A),
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         ),
@@ -463,9 +445,7 @@ class _SupplierDebtsPageState extends State<SupplierDebtsPage> {
                     Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                          colors: [Color(0xFF10B981), Color(0xFF34D399)],
-                        ),
+                        color: Color(0xFF2E9467),
                         borderRadius: BorderRadius.circular(14),
                       ),
                       child: const Icon(Icons.payments_rounded, color: Colors.white),
@@ -477,7 +457,7 @@ class _SupplierDebtsPageState extends State<SupplierDebtsPage> {
                         children: [
                           const Text(
                             'Платеж',
-                            style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                            style: TextStyle(fontSize: 12, color: Color(0xFF4B5B70)),
                           ),
                           Text(
                             debt.supplierName,
@@ -524,13 +504,11 @@ class _SupplierDebtsPageState extends State<SupplierDebtsPage> {
                       flex: 2,
                       child: Container(
                         decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [Color(0xFF10B981), Color(0xFF34D399)],
-                          ),
+                          color: Color(0xFF2E9467),
                           borderRadius: BorderRadius.circular(14),
                           boxShadow: [
                             BoxShadow(
-                              color: const Color(0xFF10B981).withOpacity(0.4),
+                              color: const Color(0xFF2E9467).withOpacity(0.4),
                               blurRadius: 12,
                               offset: const Offset(0, 4),
                             ),
@@ -548,7 +526,7 @@ class _SupplierDebtsPageState extends State<SupplierDebtsPage> {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
                                 content: Text(msg),
-                                backgroundColor: ok ? Colors.green : Colors.red,
+                                backgroundColor: ok ? const Color(0xFF2E9467) : const Color(0xFFB8234A),
                                 behavior: SnackBarBehavior.floating,
                                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                               ),
@@ -584,11 +562,13 @@ class _SupplierDebtCard extends StatelessWidget {
   final SupplierDebtModel debt;
   final String Function(num) money;
   final VoidCallback onPay;
+  final VoidCallback? onHistory;
 
   const _SupplierDebtCard({
     required this.debt,
     required this.money,
     required this.onPay,
+    this.onHistory,
   });
 
   @override
@@ -597,20 +577,13 @@ class _SupplierDebtCard extends StatelessWidget {
     final paid = debt.paidAmount;
     final total = debt.totalDebt;
     final isPaid = remaining <= 0;
-    final color = isPaid ? const Color(0xFF10B981) : const Color(0xFFF59E0B);
+    final color = isPaid ? const Color(0xFF2E9467) : const Color(0xFFE0A019);
     final progress = total > 0 ? (paid / total).clamp(0.0, 1.0) : 0.0;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            Colors.white,
-            color.withOpacity(0.05),
-          ],
-        ),
+        color: Colors.white,
         borderRadius: BorderRadius.circular(24),
         border: Border.all(color: color.withOpacity(0.25), width: 2),
         boxShadow: [
@@ -638,11 +611,7 @@ class _SupplierDebtCard extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [color, color.withOpacity(0.75)],
-                      ),
+                      color: color,
                       borderRadius: BorderRadius.circular(18),
                       boxShadow: [
                         BoxShadow(
@@ -665,7 +634,7 @@ class _SupplierDebtCard extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w900,
-                        color: Color(0xFF0F172A),
+                        color: Color(0xFF13233A),
                         letterSpacing: -0.3,
                       ),
                       maxLines: 1,
@@ -754,9 +723,7 @@ class _SupplierDebtCard extends StatelessWidget {
                                 child: Container(
                                   height: 10,
                                   decoration: BoxDecoration(
-                                    gradient: LinearGradient(
-                                      colors: [color, color.withOpacity(0.7)],
-                                    ),
+                                    color: color,
                                     borderRadius: BorderRadius.circular(8),
                                     boxShadow: [
                                       BoxShadow(
@@ -797,6 +764,14 @@ class _SupplierDebtCard extends StatelessWidget {
                   ],
                 ),
               ),
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton.icon(
+                  onPressed: onHistory,
+                  icon: const Icon(Icons.history_rounded, size: 18),
+                  label: const Text('История платежей'),
+                ),
+              ),
               if (!isPaid) ...[
                 const SizedBox(height: 18),
                 SizedBox(
@@ -809,13 +784,11 @@ class _SupplierDebtCard extends StatelessWidget {
                       child: Container(
                         padding: const EdgeInsets.symmetric(vertical: 14),
                         decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [Color(0xFF10B981), Color(0xFF34D399)],
-                          ),
+                          color: Color(0xFF2E9467),
                           borderRadius: BorderRadius.circular(14),
                           boxShadow: [
                             BoxShadow(
-                              color: const Color(0xFF10B981).withOpacity(0.4),
+                              color: const Color(0xFF2E9467).withOpacity(0.4),
                               blurRadius: 10,
                               offset: const Offset(0, 4),
                             ),
@@ -867,11 +840,7 @@ class _SummaryTile extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [color, color.withOpacity(0.8)],
-        ),
+        color: color,
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(

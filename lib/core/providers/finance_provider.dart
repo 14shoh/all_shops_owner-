@@ -152,17 +152,14 @@ class FinanceProvider extends ChangeNotifier {
             } else if (amount is String) {
               revenue += double.tryParse(amount) ?? 0.0;
             }
-            // Себестоимость: с учётом единиц (кг/л хранятся в г/мл)
-            // weight=null → шт: qty * price
-            // weight≈1   → кг: (qty_г / 1000) * price_за_кг
-            // weight≈2   → л:  (qty_мл / 1000) * price_за_л
+            // Себестоимость: количество × закупочная цена (кг/л/шт хранятся напрямую)
             final items = sale['items'];
             if (items is List) {
               for (final it in items) {
                 if (it is! Map) continue;
                 final qty = (it['quantity'] is num)
-                    ? (it['quantity'] as num).toInt()
-                    : int.tryParse(it['quantity']?.toString() ?? '0') ?? 0;
+                    ? (it['quantity'] as num).toDouble()
+                    : double.tryParse(it['quantity']?.toString() ?? '0') ?? 0.0;
                 double purchasePrice = 0.0;
                 double? weight;
                 final product = it['product'];
@@ -180,7 +177,8 @@ class FinanceProvider extends ChangeNotifier {
                 }
                 final isWeighed = weight != null &&
                     ((weight - 1.0).abs() < 0.1 || (weight - 2.0).abs() < 0.1);
-                final qtyInUnits = isWeighed ? qty / 1000.0 : qty.toDouble();
+                // Количество хранится прямо в кг/л/шт
+                final qtyInUnits = qty;
                 costOfGoods += qtyInUnits * purchasePrice;
               }
             }

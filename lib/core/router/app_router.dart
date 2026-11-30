@@ -9,6 +9,8 @@ import '../../features/finance/presentation/pages/finance_page.dart';
 import '../../features/sales_analytics/presentation/pages/sales_analytics_page.dart';
 import '../../features/sales_analytics/presentation/pages/deleted_sales_page.dart';
 import '../../features/stock/presentation/pages/stock_page.dart';
+import '../../features/inventory/presentation/pages/inventory_page.dart';
+import '../../features/expiry/expiry_page.dart';
 import '../../features/settings/presentation/pages/payment_settings_page.dart';
 import '../../features/debts/presentation/pages/customer_debts_page.dart';
 import '../../features/debts/presentation/pages/supplier_debts_page.dart';
@@ -127,6 +129,16 @@ GoRouter createRouter(AuthProvider authProvider) {
                     path: 'stock',
                     name: 'stock',
                     builder: (context, state) => const StockPage(),
+                  ),
+                  GoRoute(
+                    path: 'expiry',
+                    name: 'expiry',
+                    builder: (context, state) => const ExpiryPage(),
+                  ),
+                  GoRoute(
+                    path: 'inventory',
+                    name: 'inventory',
+                    builder: (context, state) => const InventoryPage(),
                   ),
                   GoRoute(
                     path: 'payment-settings',

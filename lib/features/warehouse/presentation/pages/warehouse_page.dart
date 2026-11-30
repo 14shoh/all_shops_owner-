@@ -16,11 +16,11 @@ class _WarehousePageState extends State<WarehousePage> {
   String _searchQuery = '';
   String _selectedFilter = 'all'; // all, low, critical
 
-  static const _cBg = Color(0xFFF5F7FA);
-  static const _cPrimary = Color(0xFF6366F1);
-  static const _cGreen = Color(0xFF10B981);
-  static const _cOrange = Color(0xFFF59E0B);
-  static const _cRed = Color(0xFFEF4444);
+  static const _cBg = Color(0xFFEEF3F1);
+  static const _cPrimary = Color(0xFF0B7A75);
+  static const _cGreen = Color(0xFF2E9467);
+  static const _cOrange = Color(0xFFE0A019);
+  static const _cRed = Color(0xFFB8234A);
 
   @override
   void initState() {
@@ -90,17 +90,17 @@ class _WarehousePageState extends State<WarehousePage> {
                   Container(
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      color: Colors.red.withOpacity(0.1),
+                      color: const Color(0xFFB8234A).withOpacity(0.1),
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(Icons.error_outline, size: 48, color: Colors.red),
+                    child: const Icon(Icons.error_outline, size: 48, color: const Color(0xFFB8234A)),
                   ),
                   const SizedBox(height: 16),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 32),
                     child: Text(
                       provider.error!,
-                      style: const TextStyle(fontSize: 14, color: Color(0xFF64748B)),
+                      style: const TextStyle(fontSize: 14, color: Color(0xFF4B5B70)),
                       textAlign: TextAlign.center,
                       maxLines: 3,
                       overflow: TextOverflow.ellipsis,
@@ -145,23 +145,7 @@ class _WarehousePageState extends State<WarehousePage> {
                     children: [
                       const DecoratedBox(
                         decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                            colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
-                          ),
-                        ),
-                      ),
-                      Positioned(
-                        right: -30,
-                        top: -40,
-                        child: Container(
-                          width: 150,
-                          height: 150,
-                          decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.1),
-                            shape: BoxShape.circle,
-                          ),
+                          color: Color(0xFF0B7A75),
                         ),
                       ),
                       SafeArea(
@@ -255,7 +239,7 @@ class _WarehousePageState extends State<WarehousePage> {
                               title: 'Всего',
                               value: '${status.totalQuantity}',
                               icon: Icons.apps_rounded,
-                              color: const Color(0xFF8B5CF6),
+                              color: const Color(0xFF075955),
                             ),
                           ),
                         ],
@@ -327,8 +311,8 @@ class _WarehousePageState extends State<WarehousePage> {
                                 controller: _searchController,
                                 decoration: InputDecoration(
                                   hintText: 'Поиск товаров',
-                                  hintStyle: const TextStyle(fontSize: 13, color: Color(0xFF94A3B8)),
-                                  prefixIcon: const Icon(Icons.search_rounded, size: 20, color: Color(0xFF6366F1)),
+                                  hintStyle: const TextStyle(fontSize: 13, color: Color(0xFF8593A3)),
+                                  prefixIcon: const Icon(Icons.search_rounded, size: 20, color: Color(0xFF0B7A75)),
                                   suffixIcon: _searchQuery.isNotEmpty
                                       ? IconButton(
                                           onPressed: () {
@@ -418,13 +402,13 @@ class _WarehousePageState extends State<WarehousePage> {
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w600,
-                            color: Color(0xFF0F172A),
+                            color: Color(0xFF13233A),
                           ),
                         ),
                         const SizedBox(height: 6),
                         const Text(
                           'Попробуйте изменить фильтры',
-                          style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                          style: TextStyle(fontSize: 13, color: Color(0xFF4B5B70)),
                         ),
                       ],
                     ),
@@ -479,11 +463,7 @@ class _StatCard extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(isLarge ? 14 : 12),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [color, color.withOpacity(0.8)],
-        ),
+        color: color,
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
@@ -660,7 +640,7 @@ class _FilterChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final chipColor = color ?? const Color(0xFF6366F1);
+    final chipColor = color ?? const Color(0xFF0B7A75);
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -672,7 +652,7 @@ class _FilterChip extends StatelessWidget {
         child: Text(
           label,
           style: TextStyle(
-            color: isSelected ? Colors.white : const Color(0xFF64748B),
+            color: isSelected ? Colors.white : const Color(0xFF4B5B70),
             fontSize: 11,
             fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
           ),
@@ -701,11 +681,7 @@ class _ProductCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Colors.white, color.withOpacity(0.03)],
-        ),
+        color: Colors.white,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: color.withOpacity(0.2), width: 1.5),
         boxShadow: [
@@ -723,9 +699,7 @@ class _ProductCard extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [color, color.withOpacity(0.7)],
-                ),
+                color: color,
                 borderRadius: BorderRadius.circular(12),
                 boxShadow: [
                   BoxShadow(
@@ -753,7 +727,7 @@ class _ProductCard extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w900,
-                      color: Color(0xFF0F172A),
+                      color: Color(0xFF13233A),
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -765,14 +739,14 @@ class _ProductCard extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFF1F5F9),
+                            color: const Color(0xFFE6ECEA),
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
                             product.category!,
                             style: const TextStyle(
                               fontSize: 10,
-                              color: Color(0xFF64748B),
+                              color: Color(0xFF4B5B70),
                               fontWeight: FontWeight.w600,
                             ),
                             maxLines: 1,
@@ -794,6 +768,21 @@ class _ProductCard extends StatelessWidget {
                             color: color,
                             fontWeight: FontWeight.w700,
                           ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 5),
+                  Row(
+                    children: [
+                      const Icon(Icons.local_offer_rounded, size: 11, color: Color(0xFF8593A3)),
+                      const SizedBox(width: 3),
+                      Text(
+                        '${product.purchasePrice.toStringAsFixed(0)} ${AppConstants.currencySymbol}',
+                        style: const TextStyle(
+                          fontSize: 11,
+                          color: Color(0xFF4B5B70),
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ],

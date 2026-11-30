@@ -43,10 +43,7 @@ class WarehouseProvider extends ChangeNotifier {
 
       if (response.statusCode == 200) {
         final parsed = WarehouseStatusModel.fromJson(response.data);
-        // Пересчёт totalValue с учётом единиц:
-        //   weight=null → шт: qty * price
-        //   weight≈1   → кг:  (qty_гр / 1000) * price_за_кг
-        //   weight≈2   → л:   (qty_мл / 1000) * price_за_л
+        // Пересчёт totalValue: количество (кг/л/шт) × закупочная цена
         final correctTotalValue = parsed.products.fold<double>(
           0.0,
           (sum, p) => sum + p.computedTotalValue,
@@ -66,7 +63,7 @@ class WarehouseProvider extends ChangeNotifier {
           categoryMap[cat] = CategoryStatModel(
             category: cat,
             count: cur.count + 1,
-            // quantity хранит сырые единицы (г для кг, мл для л, шт для штук)
+            // quantity в кг, л или шт
             quantity: cur.quantity + p.quantity,
             value: cur.value + p.computedTotalValue,
           );

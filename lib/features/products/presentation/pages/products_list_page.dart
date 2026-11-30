@@ -4,6 +4,10 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/providers/product_provider.dart';
 import '../../../../core/models/product_model.dart';
 import '../../../../core/constants/app_constants.dart';
+import '../widgets/receive_stock_sheet.dart';
+import '../../../../core/widgets/expiry_widgets.dart';
+import '../../../../core/services/shop_features.dart';
+import '../../../../core/services/storage_service.dart';
 
 class ProductsListPage extends StatefulWidget {
   const ProductsListPage({super.key});
@@ -15,15 +19,27 @@ class ProductsListPage extends StatefulWidget {
 class _ProductsListPageState extends State<ProductsListPage> {
   final _searchController = TextEditingController();
 
-  static const _cPrimary = Color(0xFF6366F1);
-  static const _cGreen = Color(0xFF10B981);
-  static const _cRed = Color(0xFFEF4444);
-  static const _cOrange = Color(0xFFF59E0B);
-  static const _cBg = Color(0xFFF5F7FA);
+  static const _cPrimary = Color(0xFF0B7A75);
+  static const _cGreen = Color(0xFF2E9467);
+  static const _cRed = Color(0xFFB8234A);
+  static const _cOrange = Color(0xFFE0A019);
+  static const _cBg = Color(0xFFEEF3F1);
+
+  ShopFeatures _features = ShopFeatures.all;
+
+  Future<void> _loadFeatures() async {
+    final cached = await ShopFeatures.cached();
+    if (mounted) setState(() => _features = cached);
+    final shopId = await StorageService().getShopId();
+    if (shopId == null) return;
+    final fresh = await ShopFeatures.load(shopId);
+    if (mounted) setState(() => _features = fresh);
+  }
 
   @override
   void initState() {
     super.initState();
+    _loadFeatures();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final provider = context.read<ProductProvider>();
       provider.loadShopInfo();
@@ -41,6 +57,11 @@ class _ProductsListPageState extends State<ProductsListPage> {
     super.dispose();
   }
 
+  /// 10 → «10», 2.5 → «2.5»: без лишних нулей
+  String _fmtQty(double q) => q == q.roundToDouble()
+      ? q.toStringAsFixed(0)
+      : q.toStringAsFixed(2).replaceFirst(RegExp(r'0+$'), '');
+
   Color _quantityColor(ProductModel p) {
     final threshold = p.isSoldByPieces ? 10.0 : 10.0; // 10 шт или 10 кг/л
     if (p.displayQuantity <= 0) return _cRed;
@@ -54,7 +75,7 @@ class _ProductsListPageState extends State<ProductsListPage> {
     );
     final qtyCtrl = TextEditingController(
       text: product.isSoldByPieces
-          ? product.quantity.toString()
+          ? _fmtQty(product.quantity)
           : product.displayQuantity.toStringAsFixed(2),
     );
     final unit = product.unitType;
@@ -95,25 +116,37 @@ class _ProductsListPageState extends State<ProductsListPage> {
           ],
         ),
         actions: [
+          // Приход от поставщика: остаток увеличивается, при необходимости пишется долг
+          TextButton.icon(
+            onPressed: () async {
+              Navigator.pop(ctx);
+              final done = await showReceiveStock(context, product);
+              if (done && mounted) {
+                context.read<ProductProvider>().loadProducts();
+              }
+            },
+            icon: const Icon(Icons.move_to_inbox_rounded, size: 18),
+            label: const Text('Приход'),
+          ),
           TextButton(
             onPressed: () => Navigator.pop(ctx),
             child: const Text('Отмена'),
           ),
           FilledButton(
             onPressed: () async {
-              final newPrice = double.tryParse(priceCtrl.text);
+              final newPrice = double.tryParse(priceCtrl.text.replaceAll(',', '.'));
               if (newPrice == null || newPrice <= 0) return;
 
-              int newQty;
+              double newQty;
               if (product.isSoldByKg || product.isSoldByLiters) {
-                // Пользователь вводит в кг/л → храним в граммах/мл
-                final val = double.tryParse(qtyCtrl.text);
+                // Остаток хранится прямо в кг/л (раньше умножался на 1000)
+                final val = double.tryParse(qtyCtrl.text.replaceAll(',', '.'));
                 if (val == null || val <= 0) return;
-                newQty = (val * 1000).round();
+                newQty = val.toDouble();
               } else {
-                final val = int.tryParse(qtyCtrl.text);
+                final val = double.tryParse(qtyCtrl.text.replaceAll(',', '.'));
                 if (val == null || val <= 0) return;
-                newQty = val;
+                newQty = val.toDouble();
               }
 
               final provider = context.read<ProductProvider>();
@@ -189,7 +222,7 @@ class _ProductsListPageState extends State<ProductsListPage> {
                       borderSide: BorderSide.none,
                     ),
                     filled: true,
-                    fillColor: const Color(0xFFF1F5F9),
+                    fillColor: const Color(0xFFE6ECEA),
                     contentPadding: const EdgeInsets.symmetric(vertical: 0),
                   ),
                 ),
@@ -241,7 +274,7 @@ class _ProductsListPageState extends State<ProductsListPage> {
     final qColor = _quantityColor(product);
     final qBg = qColor.withValues(alpha: 0.12);
     final qtyStr = product.isSoldByPieces
-        ? product.quantity.toString()
+        ? _fmtQty(product.quantity)
         : product.displayQuantity.toStringAsFixed(2);
 
     return Card(
@@ -260,9 +293,7 @@ class _ProductsListPageState extends State<ProductsListPage> {
                 width: 50,
                 height: 50,
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [_cPrimary, Color(0xFF8B5CF6)],
-                  ),
+                  color: _cPrimary,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Center(
@@ -304,6 +335,10 @@ class _ProductsListPageState extends State<ProductsListPage> {
                           color: _cPrimary,
                           fontWeight: FontWeight.w600),
                     ),
+                    if (_features.expiry && parseApiDate(product.nearestExpiresAt) != null) ...[
+                      const SizedBox(height: 4),
+                      ExpiryBadge(expiresAt: parseApiDate(product.nearestExpiresAt)!, warnDays: _features.expiryWarnDays),
+                    ],
                   ],
                 ),
               ),

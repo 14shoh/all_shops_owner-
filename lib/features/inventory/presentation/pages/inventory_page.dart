@@ -70,16 +70,7 @@ class _InventoryPageState extends State<InventoryPage> with SingleTickerProvider
         Scaffold(
           body: Container(
             decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  const Color(0xFF6366F1),
-                  const Color(0xFF8B5CF6),
-                  const Color(0xFFF5F7FA),
-                ],
-                stops: const [0.0, 0.3, 0.3],
-              ),
+              color: const Color(0xFF0B7A75),
             ),
             child: SafeArea(
               child: Consumer<InventoryProvider>(
@@ -104,7 +95,7 @@ class _InventoryPageState extends State<InventoryPage> with SingleTickerProvider
                           shape: BoxShape.circle,
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.red.withOpacity(0.2),
+                              color: const Color(0xFFB8234A).withOpacity(0.2),
                               blurRadius: 20,
                               offset: const Offset(0, 10),
                             ),
@@ -113,7 +104,7 @@ class _InventoryPageState extends State<InventoryPage> with SingleTickerProvider
                         child: Icon(
                           Icons.error_outline_rounded,
                           size: 64,
-                          color: Colors.red[400],
+                          color: const Color(0xFFD4587A),
                         ),
                       ),
                       const SizedBox(height: 24),
@@ -129,9 +120,7 @@ class _InventoryPageState extends State<InventoryPage> with SingleTickerProvider
                       const SizedBox(height: 24),
                       Container(
                         decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [Colors.white, Color(0xFFF3F4F6)],
-                          ),
+                          color: Colors.white,
                           borderRadius: BorderRadius.circular(16),
                           boxShadow: [
                             BoxShadow(
@@ -151,12 +140,12 @@ class _InventoryPageState extends State<InventoryPage> with SingleTickerProvider
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Icon(Icons.refresh_rounded, color: Color(0xFF6366F1)),
+                                  Icon(Icons.refresh_rounded, color: Color(0xFF0B7A75)),
                                   SizedBox(width: 8),
                                   Text(
                                     'Повторить',
                                     style: TextStyle(
-                                      color: Color(0xFF6366F1),
+                                      color: Color(0xFF0B7A75),
                                       fontSize: 16,
                                       fontWeight: FontWeight.bold,
                                     ),
@@ -218,13 +207,11 @@ class _InventoryPageState extends State<InventoryPage> with SingleTickerProvider
                               Container(
                                 padding: const EdgeInsets.all(32),
                                 decoration: BoxDecoration(
-                                  gradient: const LinearGradient(
-                                    colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
-                                  ),
+                                  color: Color(0xFF0B7A75),
                                   shape: BoxShape.circle,
                                   boxShadow: [
                                     BoxShadow(
-                                      color: const Color(0xFF6366F1).withOpacity(0.4),
+                                      color: const Color(0xFF0B7A75).withOpacity(0.4),
                                       blurRadius: 30,
                                       offset: const Offset(0, 15),
                                     ),
@@ -242,7 +229,7 @@ class _InventoryPageState extends State<InventoryPage> with SingleTickerProvider
                                 style: TextStyle(
                                   fontSize: 24,
                                   fontWeight: FontWeight.bold,
-                                  color: Color(0xFF1A1A1A),
+                                  color: Color(0xFF13233A),
                                 ),
                               ),
                               const SizedBox(height: 8),
@@ -324,7 +311,7 @@ class _InventoryPageState extends State<InventoryPage> with SingleTickerProvider
                               'Всего',
                               '${_filterInventories(provider.inventories).length}',
                               Icons.list_rounded,
-                              const Color(0xFF6366F1),
+                              const Color(0xFF0B7A75),
                             ),
                           ),
                           const SizedBox(width: 12),
@@ -333,7 +320,7 @@ class _InventoryPageState extends State<InventoryPage> with SingleTickerProvider
                               'Завершено',
                               '${_filterInventories(provider.inventories).where((i) => i.isCompleted).length}',
                               Icons.check_circle_rounded,
-                              const Color(0xFF10B981),
+                              const Color(0xFF2E9467),
                             ),
                           ),
                         ],
@@ -360,7 +347,7 @@ class _InventoryPageState extends State<InventoryPage> with SingleTickerProvider
                           controller: _searchController,
                           decoration: InputDecoration(
                             hintText: 'Поиск по №, дате, заметкам...',
-                            prefixIcon: const Icon(Icons.search_rounded, color: Color(0xFF6366F1)),
+                            prefixIcon: const Icon(Icons.search_rounded, color: Color(0xFF0B7A75)),
                             suffixIcon: _searchQuery.isNotEmpty
                                 ? IconButton(
                                     icon: const Icon(Icons.clear_rounded),
@@ -382,7 +369,7 @@ class _InventoryPageState extends State<InventoryPage> with SingleTickerProvider
                     Expanded(
                       child: Container(
                         decoration: const BoxDecoration(
-                          color: Color(0xFFF5F7FA),
+                          color: Color(0xFFEEF3F1),
                           borderRadius: BorderRadius.only(
                             topLeft: Radius.circular(30),
                             topRight: Radius.circular(30),
@@ -448,13 +435,11 @@ class _InventoryPageState extends State<InventoryPage> with SingleTickerProvider
       ),
       floatingActionButton: Container(
         decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
-          ),
+          color: Color(0xFF0B7A75),
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
-              color: const Color(0xFF6366F1).withOpacity(0.4),
+              color: const Color(0xFF0B7A75).withOpacity(0.4),
               blurRadius: 20,
               offset: const Offset(0, 8),
             ),
@@ -521,9 +506,7 @@ class _InventoryPageState extends State<InventoryPage> with SingleTickerProvider
           Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [color, color.withOpacity(0.7)],
-              ),
+              color: color,
               borderRadius: BorderRadius.circular(12),
             ),
             child: Icon(icon, color: Colors.white, size: 20),
@@ -545,7 +528,7 @@ class _InventoryPageState extends State<InventoryPage> with SingleTickerProvider
                   label,
                   style: const TextStyle(
                     fontSize: 12,
-                    color: Color(0xFF6B7280),
+                    color: Color(0xFF4B5B70),
                   ),
                 ),
               ],
@@ -595,19 +578,15 @@ class _InventoryPageState extends State<InventoryPage> with SingleTickerProvider
                     Container(
                       padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
-                        gradient: inventory.isCompleted
-                            ? const LinearGradient(
-                                colors: [Color(0xFF10B981), Color(0xFF34D399)],
-                              )
-                            : const LinearGradient(
-                                colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
-                              ),
+                        color: inventory.isCompleted
+                            ? Color(0xFF2E9467)
+                            : Color(0xFF0B7A75),
                         borderRadius: BorderRadius.circular(16),
                         boxShadow: [
                           BoxShadow(
                             color: (inventory.isCompleted
-                                    ? const Color(0xFF10B981)
-                                    : const Color(0xFF6366F1))
+                                    ? const Color(0xFF2E9467)
+                                    : const Color(0xFF0B7A75))
                                 .withOpacity(0.3),
                             blurRadius: 10,
                             offset: const Offset(0, 4),
@@ -632,7 +611,7 @@ class _InventoryPageState extends State<InventoryPage> with SingleTickerProvider
                             style: const TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF1A1A1A),
+                              color: Color(0xFF13233A),
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -670,13 +649,9 @@ class _InventoryPageState extends State<InventoryPage> with SingleTickerProvider
                           vertical: 8,
                         ),
                         decoration: BoxDecoration(
-                          gradient: inventory.isCompleted
-                              ? const LinearGradient(
-                                  colors: [Color(0xFF10B981), Color(0xFF34D399)],
-                                )
-                              : const LinearGradient(
-                                  colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
-                                ),
+                          color: inventory.isCompleted
+                              ? Color(0xFF2E9467)
+                              : Color(0xFF0B7A75),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
@@ -698,12 +673,7 @@ class _InventoryPageState extends State<InventoryPage> with SingleTickerProvider
                   Container(
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [
-                          const Color(0xFFF9FAFB),
-                          Colors.grey[50]!,
-                        ],
-                      ),
+                      color: const Color(0xFFF4F8F6),
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(
                         color: Colors.grey[200]!,
@@ -739,7 +709,7 @@ class _InventoryPageState extends State<InventoryPage> with SingleTickerProvider
                         Icons.inventory_2_rounded,
                         'Товаров',
                         '$totalItems',
-                        const Color(0xFF6366F1),
+                        const Color(0xFF0B7A75),
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -749,8 +719,8 @@ class _InventoryPageState extends State<InventoryPage> with SingleTickerProvider
                         'Расхождений',
                         '$itemsWithDifference',
                         itemsWithDifference > 0
-                            ? Colors.orange
-                            : const Color(0xFF10B981),
+                            ? const Color(0xFFE0A019)
+                            : const Color(0xFF2E9467),
                       ),
                     ),
                   ],
@@ -767,9 +737,7 @@ class _InventoryPageState extends State<InventoryPage> with SingleTickerProvider
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [color.withOpacity(0.1), color.withOpacity(0.05)],
-        ),
+        color: color.withOpacity(0.1),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: color.withOpacity(0.2),
@@ -854,13 +822,9 @@ class _InventoryPageState extends State<InventoryPage> with SingleTickerProvider
                         Container(
                           padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
-                            gradient: inventory.isCompleted
-                                ? const LinearGradient(
-                                    colors: [Color(0xFF10B981), Color(0xFF34D399)],
-                                  )
-                                : const LinearGradient(
-                                    colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
-                                  ),
+                            color: inventory.isCompleted
+                                ? Color(0xFF2E9467)
+                                : Color(0xFF0B7A75),
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Icon(
@@ -877,7 +841,7 @@ class _InventoryPageState extends State<InventoryPage> with SingleTickerProvider
                           style: const TextStyle(
                             fontSize: 24,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF1A1A1A),
+                            color: Color(0xFF13233A),
                           ),
                         ),
                       ],
@@ -908,12 +872,7 @@ class _InventoryPageState extends State<InventoryPage> with SingleTickerProvider
                           margin: const EdgeInsets.only(bottom: 16),
                           padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              colors: [
-                                const Color(0xFFF9FAFB),
-                                Colors.grey[50]!,
-                              ],
-                            ),
+                            color: const Color(0xFFF4F8F6),
                             borderRadius: BorderRadius.circular(16),
                             border: Border.all(
                               color: Colors.grey[200]!,
@@ -959,13 +918,11 @@ class _InventoryPageState extends State<InventoryPage> with SingleTickerProvider
                   padding: const EdgeInsets.all(20),
                   child: Container(
                     decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: [Color(0xFF10B981), Color(0xFF34D399)],
-                      ),
+                      color: Color(0xFF2E9467),
                       borderRadius: BorderRadius.circular(20),
                       boxShadow: [
                         BoxShadow(
-                          color: const Color(0xFF10B981).withOpacity(0.4),
+                          color: const Color(0xFF2E9467).withOpacity(0.4),
                           blurRadius: 20,
                           offset: const Offset(0, 8),
                         ),
@@ -983,7 +940,7 @@ class _InventoryPageState extends State<InventoryPage> with SingleTickerProvider
                               ScaffoldMessenger.of(context).showSnackBar(
                                 const SnackBar(
                                   content: Text('Инвентаризация завершена'),
-                                  backgroundColor: Colors.green,
+                                  backgroundColor: const Color(0xFF2E9467),
                                 ),
                               );
                             }
@@ -1024,21 +981,11 @@ class _InventoryPageState extends State<InventoryPage> with SingleTickerProvider
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: isDifference
-              ? [
-                  Colors.orange.withOpacity(0.1),
-                  Colors.orange.withOpacity(0.05),
-                ]
-              : [
-                  const Color(0xFFF9FAFB),
-                  Colors.grey[50]!,
-                ],
-        ),
+        color: isDifference ? const Color(0xFFFDF1CF) : Colors.white,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: isDifference
-              ? Colors.orange.withOpacity(0.3)
+              ? const Color(0xFFE0A019).withOpacity(0.3)
               : Colors.grey[200]!,
           width: 1.5,
         ),
@@ -1048,16 +995,12 @@ class _InventoryPageState extends State<InventoryPage> with SingleTickerProvider
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: isDifference
-                    ? [Colors.orange.withOpacity(0.2), Colors.orange.withOpacity(0.1)]
-                    : [Colors.green.withOpacity(0.2), Colors.green.withOpacity(0.1)],
-              ),
+              color: isDifference ? const Color(0xFFFDF1CF) : const Color(0xFFDCF1E6),
               borderRadius: BorderRadius.circular(12),
             ),
             child: Icon(
               isDifference ? Icons.warning_rounded : Icons.check_circle_rounded,
-              color: isDifference ? Colors.orange : Colors.green,
+              color: isDifference ? const Color(0xFFE0A019) : const Color(0xFF2E9467),
               size: 24,
             ),
           ),
@@ -1071,7 +1014,7 @@ class _InventoryPageState extends State<InventoryPage> with SingleTickerProvider
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF1A1A1A),
+                    color: Color(0xFF13233A),
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -1127,11 +1070,7 @@ class _InventoryPageState extends State<InventoryPage> with SingleTickerProvider
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
                         decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: isDifference
-                                ? [Colors.orange.withOpacity(0.2), Colors.orange.withOpacity(0.1)]
-                                : [Colors.green.withOpacity(0.2), Colors.green.withOpacity(0.1)],
-                          ),
+                          color: isDifference ? const Color(0xFFFDF1CF) : const Color(0xFFDCF1E6),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
@@ -1139,7 +1078,7 @@ class _InventoryPageState extends State<InventoryPage> with SingleTickerProvider
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.bold,
-                            color: isDifference ? Colors.orange : Colors.green,
+                            color: isDifference ? const Color(0xFFE0A019) : const Color(0xFF2E9467),
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -1155,8 +1094,8 @@ class _InventoryPageState extends State<InventoryPage> with SingleTickerProvider
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                       decoration: BoxDecoration(
                         color: item.difference > 0
-                            ? Colors.green.withOpacity(0.1)
-                            : Colors.red.withOpacity(0.1),
+                            ? const Color(0xFF2E9467).withOpacity(0.1)
+                            : const Color(0xFFB8234A).withOpacity(0.1),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Row(
@@ -1167,7 +1106,7 @@ class _InventoryPageState extends State<InventoryPage> with SingleTickerProvider
                                 ? Icons.arrow_upward_rounded
                                 : Icons.arrow_downward_rounded,
                             size: 12,
-                            color: item.difference > 0 ? Colors.green : Colors.red,
+                            color: item.difference > 0 ? const Color(0xFF2E9467) : const Color(0xFFB8234A),
                           ),
                           const SizedBox(width: 4),
                           Flexible(
@@ -1176,7 +1115,7 @@ class _InventoryPageState extends State<InventoryPage> with SingleTickerProvider
                               style: TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.bold,
-                                color: item.difference > 0 ? Colors.green : Colors.red,
+                                color: item.difference > 0 ? const Color(0xFF2E9467) : const Color(0xFFB8234A),
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -1223,7 +1162,7 @@ class _InventoryPageState extends State<InventoryPage> with SingleTickerProvider
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Ошибка загрузки товаров: ${loadError.toString()}'),
-            backgroundColor: Colors.red,
+            backgroundColor: const Color(0xFFB8234A),
           ),
         );
       }
@@ -1237,7 +1176,7 @@ class _InventoryPageState extends State<InventoryPage> with SingleTickerProvider
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Нет товаров для инвентаризации'),
-          backgroundColor: Colors.orange,
+          backgroundColor: const Color(0xFFE0A019),
         ),
       );
       return;
@@ -1316,16 +1255,7 @@ class _CreateInventoryPageState extends State<CreateInventoryPage> {
         Scaffold(
           body: Container(
             decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  const Color(0xFF6366F1),
-                  const Color(0xFF8B5CF6),
-                  const Color(0xFFF5F7FA),
-                ],
-                stops: const [0.0, 0.2, 0.2],
-              ),
+              color: const Color(0xFF0B7A75),
             ),
             child: SafeArea(
               child: Column(
@@ -1362,9 +1292,7 @@ class _CreateInventoryPageState extends State<CreateInventoryPage> {
                         ),
                         Container(
                           decoration: BoxDecoration(
-                            gradient: const LinearGradient(
-                              colors: [Colors.white, Color(0xFFF3F4F6)],
-                            ),
+                            color: Colors.white,
                             borderRadius: BorderRadius.circular(12),
                             boxShadow: [
                               BoxShadow(
@@ -1384,12 +1312,12 @@ class _CreateInventoryPageState extends State<CreateInventoryPage> {
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    Icon(Icons.check_rounded, color: Color(0xFF6366F1), size: 20),
+                                    Icon(Icons.check_rounded, color: Color(0xFF0B7A75), size: 20),
                                     SizedBox(width: 8),
                                     Text(
                                       'Сохранить',
                                       style: TextStyle(
-                                        color: Color(0xFF6366F1),
+                                        color: Color(0xFF0B7A75),
                                         fontSize: 16,
                                         fontWeight: FontWeight.bold,
                                       ),
@@ -1408,7 +1336,7 @@ class _CreateInventoryPageState extends State<CreateInventoryPage> {
                   Expanded(
                 child: Container(
                   decoration: const BoxDecoration(
-                    color: Color(0xFFF5F7FA),
+                    color: Color(0xFFEEF3F1),
                     borderRadius: BorderRadius.only(
                       topLeft: Radius.circular(30),
                       topRight: Radius.circular(30),
@@ -1435,7 +1363,7 @@ class _CreateInventoryPageState extends State<CreateInventoryPage> {
                             controller: _productSearchController,
                             decoration: InputDecoration(
                               hintText: 'Поиск по названию или категории',
-                              prefixIcon: const Icon(Icons.search_rounded, color: Color(0xFF6366F1)),
+                              prefixIcon: const Icon(Icons.search_rounded, color: Color(0xFF0B7A75)),
                               suffixIcon: _productSearchQuery.isNotEmpty
                                   ? IconButton(
                                       icon: const Icon(Icons.clear_rounded),
@@ -1472,9 +1400,7 @@ class _CreateInventoryPageState extends State<CreateInventoryPage> {
                                 margin: const EdgeInsets.all(12),
                                 padding: const EdgeInsets.all(8),
                                 decoration: BoxDecoration(
-                                  gradient: const LinearGradient(
-                                    colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
-                                  ),
+                                  color: Color(0xFF0B7A75),
                                   borderRadius: BorderRadius.circular(10),
                                 ),
                                 child: const Icon(
@@ -1557,9 +1483,7 @@ class _CreateInventoryPageState extends State<CreateInventoryPage> {
                                           Container(
                                             padding: const EdgeInsets.all(10),
                                             decoration: BoxDecoration(
-                                              gradient: const LinearGradient(
-                                                colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
-                                              ),
+                                              color: Color(0xFF0B7A75),
                                               borderRadius: BorderRadius.circular(12),
                                             ),
                                             child: const Icon(
@@ -1578,7 +1502,7 @@ class _CreateInventoryPageState extends State<CreateInventoryPage> {
                                                   style: const TextStyle(
                                                     fontSize: 16,
                                                     fontWeight: FontWeight.bold,
-                                                    color: Color(0xFF1A1A1A),
+                                                    color: Color(0xFF13233A),
                                                   ),
                                                   maxLines: 2,
                                                   overflow: TextOverflow.ellipsis,
@@ -1605,15 +1529,10 @@ class _CreateInventoryPageState extends State<CreateInventoryPage> {
                                             child: Container(
                                               padding: const EdgeInsets.all(16),
                                               decoration: BoxDecoration(
-                                                gradient: LinearGradient(
-                                                  colors: [
-                                                    const Color(0xFF6366F1).withOpacity(0.1),
-                                                    const Color(0xFF8B5CF6).withOpacity(0.05),
-                                                  ],
-                                                ),
+                                                color: const Color(0xFF0B7A75).withOpacity(0.1),
                                                 borderRadius: BorderRadius.circular(16),
                                                 border: Border.all(
-                                                  color: const Color(0xFF6366F1).withOpacity(0.2),
+                                                  color: const Color(0xFF0B7A75).withOpacity(0.2),
                                                   width: 1,
                                                 ),
                                               ),
@@ -1632,7 +1551,7 @@ class _CreateInventoryPageState extends State<CreateInventoryPage> {
                                                         'Ожидается',
                                                         style: TextStyle(
                                                           fontSize: 12,
-                                                          color: Color(0xFF6B7280),
+                                                          color: Color(0xFF4B5B70),
                                                           fontWeight: FontWeight.w500,
                                                         ),
                                                       ),
@@ -1644,7 +1563,7 @@ class _CreateInventoryPageState extends State<CreateInventoryPage> {
                                                     style: const TextStyle(
                                                       fontSize: 22,
                                                       fontWeight: FontWeight.bold,
-                                                      color: Color(0xFF6366F1),
+                                                      color: Color(0xFF0B7A75),
                                                     ),
                                                     maxLines: 1,
                                                     overflow: TextOverflow.ellipsis,
@@ -1658,22 +1577,12 @@ class _CreateInventoryPageState extends State<CreateInventoryPage> {
                                             child: Container(
                                               padding: const EdgeInsets.all(16),
                                               decoration: BoxDecoration(
-                                                gradient: LinearGradient(
-                                                  colors: difference != 0
-                                                      ? [
-                                                          Colors.orange.withOpacity(0.1),
-                                                          Colors.orange.withOpacity(0.05),
-                                                        ]
-                                                      : [
-                                                          Colors.green.withOpacity(0.1),
-                                                          Colors.green.withOpacity(0.05),
-                                                        ],
-                                                ),
+                                                color: difference != 0 ? const Color(0xFFFDF1CF) : const Color(0xFFDCF1E6),
                                                 borderRadius: BorderRadius.circular(16),
                                                 border: Border.all(
                                                   color: difference != 0
-                                                      ? Colors.orange.withOpacity(0.2)
-                                                      : Colors.green.withOpacity(0.2),
+                                                      ? const Color(0xFFE0A019).withOpacity(0.2)
+                                                      : const Color(0xFF2E9467).withOpacity(0.2),
                                                   width: 1,
                                                 ),
                                               ),
@@ -1686,8 +1595,8 @@ class _CreateInventoryPageState extends State<CreateInventoryPage> {
                                                         Icons.check_circle_rounded,
                                                         size: 16,
                                                         color: difference != 0
-                                                            ? Colors.orange
-                                                            : Colors.green,
+                                                            ? const Color(0xFFE0A019)
+                                                            : const Color(0xFF2E9467),
                                                       ),
                                                       const SizedBox(width: 6),
                                                       Text(
@@ -1708,8 +1617,8 @@ class _CreateInventoryPageState extends State<CreateInventoryPage> {
                                                       fontSize: 22,
                                                       fontWeight: FontWeight.bold,
                                                       color: difference != 0
-                                                          ? Colors.orange
-                                                          : Colors.green,
+                                                          ? const Color(0xFFE0A019)
+                                                          : const Color(0xFF2E9467),
                                                     ),
                                                     decoration: InputDecoration(
                                                       border: InputBorder.none,
@@ -1740,22 +1649,12 @@ class _CreateInventoryPageState extends State<CreateInventoryPage> {
                                         Container(
                                           padding: const EdgeInsets.all(14),
                                           decoration: BoxDecoration(
-                                            gradient: LinearGradient(
-                                              colors: difference > 0
-                                                  ? [
-                                                      Colors.green.withOpacity(0.1),
-                                                      Colors.green.withOpacity(0.05),
-                                                    ]
-                                                  : [
-                                                      Colors.red.withOpacity(0.1),
-                                                      Colors.red.withOpacity(0.05),
-                                                    ],
-                                            ),
+                                            color: difference > 0 ? const Color(0xFFDCF1E6) : const Color(0xFFF9E1E7),
                                             borderRadius: BorderRadius.circular(16),
                                             border: Border.all(
                                               color: difference > 0
-                                                  ? Colors.green.withOpacity(0.3)
-                                                  : Colors.red.withOpacity(0.3),
+                                                  ? const Color(0xFF2E9467).withOpacity(0.3)
+                                                  : const Color(0xFFB8234A).withOpacity(0.3),
                                               width: 1.5,
                                             ),
                                           ),
@@ -1765,8 +1664,8 @@ class _CreateInventoryPageState extends State<CreateInventoryPage> {
                                                 padding: const EdgeInsets.all(8),
                                                 decoration: BoxDecoration(
                                                   color: difference > 0
-                                                      ? Colors.green.withOpacity(0.2)
-                                                      : Colors.red.withOpacity(0.2),
+                                                      ? const Color(0xFF2E9467).withOpacity(0.2)
+                                                      : const Color(0xFFB8234A).withOpacity(0.2),
                                                   borderRadius: BorderRadius.circular(10),
                                                 ),
                                                 child: Icon(
@@ -1775,8 +1674,8 @@ class _CreateInventoryPageState extends State<CreateInventoryPage> {
                                                       : Icons.arrow_downward_rounded,
                                                   size: 18,
                                                   color: difference > 0
-                                                      ? Colors.green
-                                                      : Colors.red,
+                                                      ? const Color(0xFF2E9467)
+                                                      : const Color(0xFFB8234A),
                                                 ),
                                               ),
                                               const SizedBox(width: 12),
@@ -1804,8 +1703,8 @@ class _CreateInventoryPageState extends State<CreateInventoryPage> {
                                                           fontSize: 16,
                                                           fontWeight: FontWeight.bold,
                                                           color: difference > 0
-                                                              ? Colors.green
-                                                              : Colors.red,
+                                                              ? const Color(0xFF2E9467)
+                                                              : const Color(0xFFB8234A),
                                                         ),
                                                         maxLines: 1,
                                                         overflow: TextOverflow.ellipsis,
@@ -1882,14 +1781,14 @@ class _CreateInventoryPageState extends State<CreateInventoryPage> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Инвентаризация создана'),
-          backgroundColor: Colors.green,
+          backgroundColor: const Color(0xFF2E9467),
         ),
       );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(inventoryProvider.error ?? 'Ошибка при создании'),
-          backgroundColor: Colors.red,
+          backgroundColor: const Color(0xFFB8234A),
           duration: const Duration(seconds: 4),
         ),
       );

@@ -35,10 +35,10 @@ class _FinancePageState extends State<FinancePage> {
   final _searchController = TextEditingController();
   String _searchQuery = '';
 
-  static const _cBg = Color(0xFFF5F7FA);
-  static const _cPrimary = Color(0xFF6366F1);
-  static const _cGreen = Color(0xFF10B981);
-  static const _cRed = Color(0xFFEF4444);
+  static const _cBg = Color(0xFFEEF3F1);
+  static const _cPrimary = Color(0xFF0B7A75);
+  static const _cGreen = Color(0xFF2E9467);
+  static const _cRed = Color(0xFFB8234A);
 
   @override
   void initState() {
@@ -83,17 +83,17 @@ class _FinancePageState extends State<FinancePage> {
                   Container(
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      color: Colors.red.withOpacity(0.1),
+                      color: const Color(0xFFB8234A).withOpacity(0.1),
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(Icons.error_outline, size: 48, color: Colors.red),
+                    child: const Icon(Icons.error_outline, size: 48, color: const Color(0xFFB8234A)),
                   ),
                   const SizedBox(height: 16),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 32),
                     child: Text(
                       provider.error!,
-                      style: const TextStyle(fontSize: 14, color: Color(0xFF64748B)),
+                      style: const TextStyle(fontSize: 14, color: Color(0xFF4B5B70)),
                       textAlign: TextAlign.center,
                       maxLines: 3,
                       overflow: TextOverflow.ellipsis,
@@ -137,23 +137,7 @@ class _FinancePageState extends State<FinancePage> {
                     children: [
                       const DecoratedBox(
                         decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                            colors: [Color(0xFF10B981), Color(0xFF34D399)],
-                          ),
-                        ),
-                      ),
-                      Positioned(
-                        left: -40,
-                        bottom: -50,
-                        child: Container(
-                          width: 160,
-                          height: 160,
-                          decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.1),
-                            shape: BoxShape.circle,
-                          ),
+                          color: Color(0xFF2E9467),
                         ),
                       ),
                       SafeArea(
@@ -264,17 +248,12 @@ class _FinancePageState extends State<FinancePage> {
                             height: 44,
                             width: 44,
                             decoration: BoxDecoration(
-                              gradient: provider.selectedPeriod == 'custom'
-                                  ? const LinearGradient(
-                                      colors: [Color(0xFF10B981), Color(0xFF34D399)],
-                                    )
-                                  : null,
-                              color: provider.selectedPeriod == 'custom' ? null : Colors.white,
+                              color: provider.selectedPeriod == 'custom' ? const Color(0xFF2E9467) : Colors.white,
                               borderRadius: BorderRadius.circular(12),
                               boxShadow: [
                                 BoxShadow(
                                   color: provider.selectedPeriod == 'custom'
-                                      ? const Color(0xFF10B981).withOpacity(0.3)
+                                      ? const Color(0xFF2E9467).withOpacity(0.3)
                                       : Colors.black.withOpacity(0.04),
                                   blurRadius: 8,
                                   offset: const Offset(0, 2),
@@ -287,7 +266,7 @@ class _FinancePageState extends State<FinancePage> {
                                 Icons.calendar_month_rounded,
                                 color: provider.selectedPeriod == 'custom'
                                     ? Colors.white
-                                    : const Color(0xFF10B981),
+                                    : const Color(0xFF2E9467),
                                 size: 20,
                               ),
                               tooltip: 'Выбрать месяц',
@@ -316,20 +295,6 @@ class _FinancePageState extends State<FinancePage> {
                           const SizedBox(width: 10),
                           Expanded(
                             child: _StatCard(
-                              title: 'Закупка',
-                              value: _formatMoney(data.costOfGoods),
-                              subtitle: 'Себестоимость',
-                              icon: Icons.shopping_cart_rounded,
-                              color: const Color(0xFFF59E0B),
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 10),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: _StatCard(
                               title: 'Расходы',
                               value: _formatMoney(data.expenses),
                               subtitle: '${data.expensesCount} записей',
@@ -337,8 +302,6 @@ class _FinancePageState extends State<FinancePage> {
                               color: _cRed,
                             ),
                           ),
-                          const SizedBox(width: 10),
-                          const Expanded(child: SizedBox.shrink()),
                         ],
                       ),
 
@@ -348,13 +311,7 @@ class _FinancePageState extends State<FinancePage> {
                       Container(
                         padding: const EdgeInsets.all(14),
                         decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                            colors: data.netProfit >= 0
-                                ? [const Color(0xFF6366F1), const Color(0xFF8B5CF6)]
-                                : [const Color(0xFFEF4444), const Color(0xFFF87171)],
-                          ),
+                          color: data.netProfit >= 0 ? _cPrimary : _cRed,
                           borderRadius: BorderRadius.circular(16),
                           boxShadow: [
                             BoxShadow(
@@ -438,9 +395,7 @@ class _FinancePageState extends State<FinancePage> {
                       Container(
                         height: 50,
                         decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [Color(0xFFEF4444), Color(0xFFF87171)],
-                          ),
+                          color: Color(0xFFB8234A),
                           borderRadius: BorderRadius.circular(14),
                           boxShadow: [
                             BoxShadow(
@@ -496,8 +451,8 @@ class _FinancePageState extends State<FinancePage> {
                             controller: _searchController,
                             decoration: InputDecoration(
                               hintText: 'Поиск расходов',
-                              hintStyle: const TextStyle(fontSize: 13, color: Color(0xFF94A3B8)),
-                              prefixIcon: const Icon(Icons.search_rounded, size: 20, color: Color(0xFFEF4444)),
+                              hintStyle: const TextStyle(fontSize: 13, color: Color(0xFF8593A3)),
+                              prefixIcon: const Icon(Icons.search_rounded, size: 20, color: Color(0xFFB8234A)),
                               suffixIcon: _searchQuery.isNotEmpty
                                   ? IconButton(
                                       onPressed: () {
@@ -540,7 +495,7 @@ class _FinancePageState extends State<FinancePage> {
                                   style: TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w600,
-                                    color: Color(0xFF0F172A),
+                                    color: Color(0xFF13233A),
                                   ),
                                 ),
                               ],
@@ -571,13 +526,13 @@ class _FinancePageState extends State<FinancePage> {
                                   style: TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w600,
-                                    color: Color(0xFF0F172A),
+                                    color: Color(0xFF13233A),
                                   ),
                                 ),
                                 const SizedBox(height: 6),
                                 const Text(
                                   'Добавьте первый расход',
-                                  style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                                  style: TextStyle(fontSize: 13, color: Color(0xFF4B5B70)),
                                 ),
                               ],
                             ),
@@ -612,9 +567,7 @@ class _FinancePageState extends State<FinancePage> {
             Container(
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [Color(0xFF10B981), Color(0xFF34D399)],
-                ),
+                color: Color(0xFF2E9467),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: const Icon(Icons.calendar_month_rounded, color: Colors.white, size: 20),
@@ -640,7 +593,7 @@ class _FinancePageState extends State<FinancePage> {
                         onPressed: () => setState(() => selectedYear--),
                         icon: const Icon(Icons.arrow_back_ios_rounded, size: 18),
                         style: IconButton.styleFrom(
-                          backgroundColor: const Color(0xFFF1F5F9),
+                          backgroundColor: const Color(0xFFE6ECEA),
                         ),
                       ),
                       Text(
@@ -648,14 +601,14 @@ class _FinancePageState extends State<FinancePage> {
                         style: const TextStyle(
                           fontSize: 22,
                           fontWeight: FontWeight.w900,
-                          color: Color(0xFF10B981),
+                          color: Color(0xFF2E9467),
                         ),
                       ),
                       IconButton(
                         onPressed: () => setState(() => selectedYear++),
                         icon: const Icon(Icons.arrow_forward_ios_rounded, size: 18),
                         style: IconButton.styleFrom(
-                          backgroundColor: const Color(0xFFF1F5F9),
+                          backgroundColor: const Color(0xFFE6ECEA),
                         ),
                       ),
                     ],
@@ -683,15 +636,10 @@ class _FinancePageState extends State<FinancePage> {
                         onTap: () => setState(() => selectedMonth = month),
                         child: Container(
                           decoration: BoxDecoration(
-                            gradient: isSelected
-                                ? const LinearGradient(
-                                    colors: [Color(0xFF10B981), Color(0xFF34D399)],
-                                  )
-                                : null,
-                            color: isSelected ? null : const Color(0xFFF3F4F6),
+                            color: isSelected ? const Color(0xFF2E9467) : const Color(0xFFE6ECEA),
                             borderRadius: BorderRadius.circular(10),
                             border: Border.all(
-                              color: isSelected ? const Color(0xFF10B981) : Colors.transparent,
+                              color: isSelected ? const Color(0xFF2E9467) : Colors.transparent,
                               width: 2,
                             ),
                           ),
@@ -701,7 +649,7 @@ class _FinancePageState extends State<FinancePage> {
                               style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
-                                color: isSelected ? Colors.white : const Color(0xFF6B7280),
+                                color: isSelected ? Colors.white : const Color(0xFF4B5B70),
                               ),
                             ),
                           ),
@@ -725,13 +673,11 @@ class _FinancePageState extends State<FinancePage> {
           ),
           Container(
             decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [Color(0xFF10B981), Color(0xFF34D399)],
-              ),
+              color: Color(0xFF2E9467),
               borderRadius: BorderRadius.circular(10),
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFF10B981).withOpacity(0.3),
+                  color: const Color(0xFF2E9467).withOpacity(0.3),
                   blurRadius: 8,
                   offset: const Offset(0, 3),
                 ),
@@ -801,9 +747,7 @@ class _FinancePageState extends State<FinancePage> {
                       Container(
                         padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [Color(0xFFEF4444), Color(0xFFF87171)],
-                          ),
+                          color: Color(0xFFB8234A),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: const Icon(Icons.add_rounded, color: Colors.white, size: 20),
@@ -876,13 +820,11 @@ class _FinancePageState extends State<FinancePage> {
                         flex: 2,
                         child: Container(
                           decoration: BoxDecoration(
-                            gradient: const LinearGradient(
-                              colors: [Color(0xFFEF4444), Color(0xFFF87171)],
-                            ),
+                            color: Color(0xFFB8234A),
                             borderRadius: BorderRadius.circular(12),
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xFFEF4444).withOpacity(0.3),
+                                color: const Color(0xFFB8234A).withOpacity(0.3),
                                 blurRadius: 8,
                                 offset: const Offset(0, 3),
                               ),
@@ -914,7 +856,7 @@ class _FinancePageState extends State<FinancePage> {
                                     ScaffoldMessenger.of(context).showSnackBar(
                                       SnackBar(
                                         content: Text(success ? 'Расход добавлен' : 'Ошибка'),
-                                        backgroundColor: success ? Colors.green : Colors.red,
+                                        backgroundColor: success ? const Color(0xFF2E9467) : const Color(0xFFB8234A),
                                         behavior: SnackBarBehavior.floating,
                                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                                       ),
@@ -968,8 +910,8 @@ class _PeriodButton extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 8),
         decoration: BoxDecoration(
-          gradient: isSelected
-              ? const LinearGradient(colors: [Color(0xFF10B981), Color(0xFF34D399)])
+          color: isSelected
+              ? Color(0xFF2E9467)
               : null,
           borderRadius: BorderRadius.circular(8),
         ),
@@ -979,7 +921,7 @@ class _PeriodButton extends StatelessWidget {
           style: TextStyle(
             fontSize: 13,
             fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
-            color: isSelected ? Colors.white : const Color(0xFF64748B),
+            color: isSelected ? Colors.white : const Color(0xFF4B5B70),
           ),
         ),
       ),
@@ -1023,7 +965,7 @@ class _StatCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              gradient: LinearGradient(colors: [color, color.withOpacity(0.7)]),
+              color: color,
               borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(icon, color: Colors.white, size: 18),
@@ -1033,7 +975,7 @@ class _StatCard extends StatelessWidget {
             title,
             style: const TextStyle(
               fontSize: 11,
-              color: Color(0xFF64748B),
+              color: Color(0xFF4B5B70),
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -1054,7 +996,7 @@ class _StatCard extends StatelessWidget {
             subtitle,
             style: const TextStyle(
               fontSize: 10,
-              color: Color(0xFF94A3B8),
+              color: Color(0xFF8593A3),
               fontWeight: FontWeight.w500,
             ),
             maxLines: 1,
@@ -1078,16 +1020,12 @@ class _ExpenseCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Colors.white, Color(0xFFFEF2F2)],
-        ),
+        color: Colors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFEF4444).withOpacity(0.2), width: 1.5),
+        border: Border.all(color: const Color(0xFFB8234A).withOpacity(0.2), width: 1.5),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFFEF4444).withOpacity(0.08),
+            color: const Color(0xFFB8234A).withOpacity(0.08),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -1100,13 +1038,11 @@ class _ExpenseCard extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [Color(0xFFEF4444), Color(0xFFF87171)],
-                ),
+                color: Color(0xFFB8234A),
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFFEF4444).withOpacity(0.3),
+                    color: const Color(0xFFB8234A).withOpacity(0.3),
                     blurRadius: 6,
                     offset: const Offset(0, 2),
                   ),
@@ -1124,7 +1060,7 @@ class _ExpenseCard extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w900,
-                      color: Color(0xFF0F172A),
+                      color: Color(0xFF13233A),
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -1136,7 +1072,7 @@ class _ExpenseCard extends StatelessWidget {
                         dateFormat.format(expense.createdAt),
                         style: const TextStyle(
                           fontSize: 10,
-                          color: Color(0xFF64748B),
+                          color: Color(0xFF4B5B70),
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -1145,14 +1081,14 @@ class _ExpenseCard extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFF1F5F9),
+                            color: const Color(0xFFE6ECEA),
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
                             expense.category!,
                             style: const TextStyle(
                               fontSize: 9,
-                              color: Color(0xFF64748B),
+                              color: Color(0xFF4B5B70),
                               fontWeight: FontWeight.w600,
                             ),
                             maxLines: 1,
@@ -1171,7 +1107,7 @@ class _ExpenseCard extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w900,
-                color: Color(0xFFEF4444),
+                color: Color(0xFFB8234A),
                 letterSpacing: -0.3,
               ),
               maxLines: 1,

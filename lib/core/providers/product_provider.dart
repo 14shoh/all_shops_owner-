@@ -130,7 +130,7 @@ class ProductProvider extends ChangeNotifier {
   Future<bool> updateProduct(
     int productId, {
     double? purchasePrice,
-    int? quantity,
+    double? quantity,
   }) async {
     _isLoading = true;
     _error = null;

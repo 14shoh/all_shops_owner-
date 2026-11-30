@@ -16,10 +16,10 @@ class _SalesAnalyticsPageState extends State<SalesAnalyticsPage> {
   String _searchQuery = '';
   String _viewMode = 'top'; // top, unsold
 
-  static const _cBg = Color(0xFFF5F7FA);
-  static const _cPrimary = Color(0xFF6366F1);
-  static const _cGreen = Color(0xFF10B981);
-  static const _cOrange = Color(0xFFF59E0B);
+  static const _cBg = Color(0xFFEEF3F1);
+  static const _cPrimary = Color(0xFF0B7A75);
+  static const _cGreen = Color(0xFF2E9467);
+  static const _cOrange = Color(0xFFE0A019);
 
   @override
   void initState() {
@@ -70,17 +70,17 @@ class _SalesAnalyticsPageState extends State<SalesAnalyticsPage> {
                   Container(
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      color: Colors.red.withOpacity(0.1),
+                      color: const Color(0xFFB8234A).withOpacity(0.1),
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(Icons.error_outline, size: 48, color: Colors.red),
+                    child: const Icon(Icons.error_outline, size: 48, color: const Color(0xFFB8234A)),
                   ),
                   const SizedBox(height: 16),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 32),
                     child: Text(
                       provider.error!,
-                      style: const TextStyle(fontSize: 14, color: Color(0xFF64748B)),
+                      style: const TextStyle(fontSize: 14, color: Color(0xFF4B5B70)),
                       textAlign: TextAlign.center,
                       maxLines: 3,
                       overflow: TextOverflow.ellipsis,
@@ -130,23 +130,7 @@ class _SalesAnalyticsPageState extends State<SalesAnalyticsPage> {
                     children: [
                       const DecoratedBox(
                         decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                            colors: [Color(0xFFEC4899), Color(0xFFF472B6)],
-                          ),
-                        ),
-                      ),
-                      Positioned(
-                        left: -50,
-                        bottom: -60,
-                        child: Container(
-                          width: 180,
-                          height: 180,
-                          decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.1),
-                            shape: BoxShape.circle,
-                          ),
+                          color: Color(0xFFB8234A),
                         ),
                       ),
                       SafeArea(
@@ -298,7 +282,7 @@ class _SalesAnalyticsPageState extends State<SalesAnalyticsPage> {
                           controller: _searchController,
                           decoration: InputDecoration(
                             hintText: 'Поиск товаров',
-                            hintStyle: const TextStyle(fontSize: 13, color: Color(0xFF94A3B8)),
+                            hintStyle: const TextStyle(fontSize: 13, color: Color(0xFF8593A3)),
                             prefixIcon: Icon(
                               Icons.search_rounded,
                               size: 20,
@@ -345,7 +329,7 @@ class _SalesAnalyticsPageState extends State<SalesAnalyticsPage> {
                                 style: TextStyle(
                                   fontSize: 13,
                                   fontWeight: FontWeight.w600,
-                                  color: Color(0xFF0F172A),
+                                  color: Color(0xFF13233A),
                                 ),
                               ),
                               const Spacer(),
@@ -417,7 +401,7 @@ class _SalesAnalyticsPageState extends State<SalesAnalyticsPage> {
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w600,
-                                color: Color(0xFF0F172A),
+                                color: Color(0xFF13233A),
                               ),
                             ),
                           ],
@@ -468,7 +452,7 @@ class _SalesAnalyticsPageState extends State<SalesAnalyticsPage> {
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w600,
-                                color: Color(0xFF0F172A),
+                                color: Color(0xFF13233A),
                               ),
                             ),
                           ],
@@ -522,11 +506,7 @@ class _StatCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [color, color.withOpacity(0.8)],
-        ),
+        color: color,
         borderRadius: BorderRadius.circular(14),
         boxShadow: [
           BoxShadow(
@@ -595,8 +575,8 @@ class _ViewToggle extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 8),
         decoration: BoxDecoration(
-          gradient: isSelected
-              ? const LinearGradient(colors: [Color(0xFFEC4899), Color(0xFFF472B6)])
+          color: isSelected
+              ? Color(0xFFB8234A)
               : null,
           borderRadius: BorderRadius.circular(8),
         ),
@@ -606,7 +586,7 @@ class _ViewToggle extends StatelessWidget {
             Icon(
               icon,
               size: 16,
-              color: isSelected ? Colors.white : const Color(0xFF64748B),
+              color: isSelected ? Colors.white : const Color(0xFF4B5B70),
             ),
             const SizedBox(width: 6),
             Text(
@@ -614,7 +594,7 @@ class _ViewToggle extends StatelessWidget {
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
-                color: isSelected ? Colors.white : const Color(0xFF64748B),
+                color: isSelected ? Colors.white : const Color(0xFF4B5B70),
               ),
             ),
           ],
@@ -642,16 +622,12 @@ class _TopProductCard extends StatelessWidget {
       3: [const Color(0xFFCD7F32), const Color(0xFFE59866)], // Bronze
     };
 
-    final colors = medalColors[rank] ?? [const Color(0xFF10B981), const Color(0xFF34D399)];
+    final colors = medalColors[rank] ?? [const Color(0xFF2E9467), const Color(0xFF5DBF95)];
 
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Colors.white, colors[0].withOpacity(0.05)],
-        ),
+        color: Colors.white,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: colors[0].withOpacity(0.2), width: 1.5),
         boxShadow: [
@@ -670,7 +646,7 @@ class _TopProductCard extends StatelessWidget {
               width: 44,
               height: 44,
               decoration: BoxDecoration(
-                gradient: LinearGradient(colors: colors),
+                color: colors.first,
                 borderRadius: BorderRadius.circular(12),
                 boxShadow: [
                   BoxShadow(
@@ -711,7 +687,7 @@ class _TopProductCard extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w900,
-                      color: Color(0xFF0F172A),
+                      color: Color(0xFF13233A),
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -722,14 +698,14 @@ class _TopProductCard extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFF1F5F9),
+                          color: const Color(0xFFE6ECEA),
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
                           '${product.totalQuantity} шт.',
                           style: const TextStyle(
                             fontSize: 10,
-                            color: Color(0xFF64748B),
+                            color: Color(0xFF4B5B70),
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -738,14 +714,14 @@ class _TopProductCard extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFF1F5F9),
+                          color: const Color(0xFFE6ECEA),
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
                           '${product.salesCount} продаж',
                           style: const TextStyle(
                             fontSize: 10,
-                            color: Color(0xFF64748B),
+                            color: Color(0xFF4B5B70),
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -795,16 +771,12 @@ class _UnsoldProductCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Colors.white, Color(0xFFFEF3C7)],
-        ),
+        color: Colors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFF59E0B).withOpacity(0.2), width: 1.5),
+        border: Border.all(color: const Color(0xFFE0A019).withOpacity(0.2), width: 1.5),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFFF59E0B).withOpacity(0.08),
+            color: const Color(0xFFE0A019).withOpacity(0.08),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -817,13 +789,11 @@ class _UnsoldProductCard extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [Color(0xFFF59E0B), Color(0xFFFBBF24)],
-                ),
+                color: Color(0xFFE0A019),
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFFF59E0B).withOpacity(0.3),
+                    color: const Color(0xFFE0A019).withOpacity(0.3),
                     blurRadius: 6,
                     offset: const Offset(0, 2),
                   ),
@@ -841,7 +811,7 @@ class _UnsoldProductCard extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w900,
-                      color: Color(0xFF0F172A),
+                      color: Color(0xFF13233A),
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -853,14 +823,14 @@ class _UnsoldProductCard extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFF1F5F9),
+                            color: const Color(0xFFE6ECEA),
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
                             product.category!,
                             style: const TextStyle(
                               fontSize: 10,
-                              color: Color(0xFF64748B),
+                              color: Color(0xFF4B5B70),
                               fontWeight: FontWeight.w600,
                             ),
                             maxLines: 1,
@@ -872,14 +842,14 @@ class _UnsoldProductCard extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFF1F5F9),
+                          color: const Color(0xFFE6ECEA),
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
                           '${product.quantity} шт.',
                           style: const TextStyle(
                             fontSize: 10,
-                            color: Color(0xFF64748B),
+                            color: Color(0xFF4B5B70),
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -898,7 +868,7 @@ class _UnsoldProductCard extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w900,
-                    color: Color(0xFFF59E0B),
+                    color: Color(0xFFE0A019),
                     letterSpacing: -0.5,
                   ),
                 ),
@@ -906,7 +876,7 @@ class _UnsoldProductCard extends StatelessWidget {
                   AppConstants.currencySymbol,
                   style: TextStyle(
                     fontSize: 10,
-                    color: const Color(0xFFF59E0B).withOpacity(0.7),
+                    color: const Color(0xFFE0A019).withOpacity(0.7),
                     fontWeight: FontWeight.w600,
                   ),
                 ),

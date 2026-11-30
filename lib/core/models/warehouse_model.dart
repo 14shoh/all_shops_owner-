@@ -55,7 +55,7 @@ class WarehouseStatusModel {
 class CategoryStatModel {
   final String category;
   final int count;
-  final int quantity;
+  final num quantity;
   final double value;
 
   CategoryStatModel({
@@ -80,10 +80,17 @@ class CategoryStatModel {
       return 0;
     }
 
+    num parseNum(dynamic value) {
+      if (value == null) return 0;
+      if (value is num) return value;
+      if (value is String) return double.tryParse(value) ?? 0;
+      return 0;
+    }
+
     return CategoryStatModel(
       category: json['category']?.toString() ?? '',
       count: parseInt(json['count']),
-      quantity: parseInt(json['quantity']),
+      quantity: parseNum(json['quantity']),
       value: parseDouble(json['value']),
     );
   }
@@ -93,7 +100,7 @@ class ProductStatModel {
   final int id;
   final String name;
   final String? category;
-  final int quantity; // в граммах для кг, в мл для л, в шт для штук
+  final num quantity; // в кг/л/шт (дробные для кг/л)
   final double? weight; // маркер единицы
   final double purchasePrice;
   final double totalValue;
@@ -141,12 +148,19 @@ class ProductStatModel {
       return 0;
     }
 
+    num parseNum(dynamic value) {
+      if (value == null) return 0;
+      if (value is num) return value;
+      if (value is String) return double.tryParse(value) ?? 0;
+      return 0;
+    }
+
     return ProductStatModel(
       id: parseInt(json['id']),
       name: json['name']?.toString() ?? '',
       category: json['category']?.toString(),
-      quantity: parseInt(json['quantity']),
-      // weight: null=шт, 1=кг (qty в граммах), 2=л (qty в мл)
+      quantity: parseNum(json['quantity']),
+      // weight: null=шт, 1=кг (qty в кг), 2=л (qty в л)
       // MySQL DECIMAL может прийти как строка "1.00", число 1 или null
       weight: (json['weight'] != null && json['weight'].toString() != 'null')
           ? parseDouble(json['weight'])

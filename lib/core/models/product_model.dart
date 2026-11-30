@@ -6,10 +6,17 @@ class ProductModel {
   final String? barcode;
   final String? category;
   final double purchasePrice;
-  final int quantity;
+  /// Остаток в шт, кг или л (дробный для весовых товаров)
+  final double quantity;
   final String? size;
   final double? weight;
   final int shopId;
+
+  /// Годен до — только при создании товара: остаток заводится партией с этим сроком
+  final String? expiresAt;
+
+  /// Ближайший срок годности среди партий с остатком (приходит в списке товаров)
+  final String? nearestExpiresAt;
 
   /// Единица измерения: шт, кг, л (по weight-маркеру 0.001/1/2)
   String get unitType {
@@ -23,9 +30,8 @@ class ProductModel {
   bool get isSoldByLiters => unitType == AppConstants.unitLiters;
   bool get isSoldByPieces => unitType == AppConstants.unitPieces;
 
-  /// Количество для отображения: граммы→кг, мл→л, штуки как есть
+  /// Количество для отображения: БД хранит кг/л/шт напрямую
   double get displayQuantity {
-    if (isSoldByKg || isSoldByLiters) return quantity / 1000.0;
     return quantity.toDouble();
   }
 
@@ -39,6 +45,8 @@ class ProductModel {
     this.size,
     this.weight,
     required this.shopId,
+    this.expiresAt,
+    this.nearestExpiresAt,
   });
 
   factory ProductModel.fromJson(Map<String, dynamic> json) {
@@ -64,10 +72,11 @@ class ProductModel {
       barcode: json['barcode'] as String?,
       category: json['category'] as String?,
       purchasePrice: parseDouble(json['purchasePrice']),
-      quantity: parseInt(json['quantity']),
+      quantity: parseDouble(json['quantity']),
       size: json['size'] as String?,
       weight: json['weight'] != null ? parseDouble(json['weight']) : null,
       shopId: parseInt(json['shopId']),
+      nearestExpiresAt: json['nearestExpiresAt']?.toString(),
     );
   }
 
@@ -82,6 +91,13 @@ class ProductModel {
       if (size != null) 'size': size,
       if (weight != null) 'weight': weight,
       'shopId': shopId,
+      if (expiresAt != null) 'expiresAt': expiresAt,
     };
   }
+
+  /// Для локального кеша: вместе с ближайшим сроком годности (на сервер не отправляется)
+  Map<String, dynamic> toCacheJson() => {
+        ...toJson()..remove('expiresAt'),
+        if (nearestExpiresAt != null) 'nearestExpiresAt': nearestExpiresAt,
+      };
 }

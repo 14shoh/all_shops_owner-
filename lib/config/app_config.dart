@@ -10,7 +10,7 @@ class AppConfig {
   // Пример (часто для hotspot/Wi‑Fi): http://172.20.10.3:3000
   //
   // ВАЖНО:
-  // - Production (по умолчанию): http://155.212.211.121:3000
+  // - По умолчанию: локальный backend (10.0.2.2 / localhost)
   // - Android эмулятор: http://10.0.2.2:3000 (доступ к localhost ПК)
   // - iOS симулятор: http://localhost:3000
   // - Реальный телефон: http://<IP_ПК>:3000 (и разрешить порт в firewall)
@@ -20,12 +20,14 @@ class AppConfig {
     return _defaultBaseUrlByPlatform();
   }
 
+  // Боевой сервер (сейчас не используется по умолчанию):
+  // static const String productionUrl = 'http://155.212.211.121:3000';
+
   static String _defaultBaseUrlByPlatform() {
-    // По умолчанию используем боевой сервер, dart-define остаётся приоритетнее.
-    const prod = 'http://155.212.211.121:3000';
-    if (Platform.isAndroid) return prod;
-    if (Platform.isIOS) return prod;
-    return prod;
+    // По умолчанию — локальный backend на ПК (локальная БД).
+    // dart-define API_BASE_URL остаётся приоритетнее (нужен для реального телефона).
+    if (Platform.isAndroid) return 'http://10.0.2.2:3000'; // эмулятор Android
+    return 'http://localhost:3000'; // iOS-симулятор, Windows, macOS
   }
   
   // API Endpoints
